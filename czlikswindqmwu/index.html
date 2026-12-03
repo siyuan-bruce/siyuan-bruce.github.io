@@ -1,0 +1,422 @@
+---
+layout: null
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+<meta name="referrer" content="no-referrer" />
+<!-- script-src holds the hash of the one inline script; after editing the script, run publish_diary.py --rehash -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eVo3BauGl33aV9LEI+Od+WIYPrqOnWcne0/Duo2w1fM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com; img-src 'self' data:; form-action 'none'; base-uri 'none'" />
+<title>Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,400;8..144,600&display=swap" rel="stylesheet" />
+<style>
+  /* A private page: data.json holds AES-GCM ciphertext, decrypted and re-encrypted in the browser with the
+     passphrase. Saving commits the new ciphertext through the GitHub API with a token stored inside the encrypted diary. */
+  :root { --ink: #1f2328; --muted: #6a7178; --faint: #e6e8eb; --line: #c9ced3; --soft: #f3f5f7; --link: #1d3b6e; --bg: #fff; --err: #9b2c2c; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.75 'Roboto Serif', Georgia, serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 16px 80px; }
+  a { color: var(--link); }
+  .field { padding: 9px 11px; font: inherit; font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+  .field:focus { outline: 2px solid var(--link); outline-offset: 1px; border-color: transparent; }
+  .btn { padding: 8px 18px; font: inherit; font-size: 15px; line-height: 1.5; border-radius: 4px; cursor: pointer; }
+  .btn:disabled { opacity: 0.6; cursor: default; }
+  .primary { color: #fff; background: #15263f; border: 1px solid #15263f; }
+  .plain { color: var(--ink); background: none; border: 1px solid var(--line); }
+  .linkbtn { padding: 0; font: inherit; color: var(--link); background: none; border: 0; cursor: pointer; }
+  .danger { padding: 0; font: inherit; font-size: 14px; color: var(--err); background: none; border: 0; cursor: pointer; }
+  .hide { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .lock { max-width: 340px; margin: 14vh auto 0; }
+  .lock h1 { margin: 0 0 18px; font-size: 22px; font-weight: 600; }
+  .lock .field { display: block; width: 100%; margin-bottom: 10px; }
+  .lock .btn { margin-top: 2px; }
+  .msg { min-height: 1.6em; margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 18px; padding-bottom: 14px; border-bottom: 1px solid var(--faint); font-size: 13.5px; color: var(--muted); }
+  .actions { display: flex; gap: 18px; }
+  .note { margin: 16px 0 0; padding: 10px 12px; font-size: 14px; line-height: 1.6; background: var(--soft); border-radius: 4px; }
+  .note.err { color: var(--err); }
+  .entry { padding: 30px 0 6px; }
+  .entry + .entry { border-top: 1px solid var(--faint); }
+  .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13px; color: var(--muted); }
+  .meta time { letter-spacing: 0.04em; }
+  .entry h2 { margin: 4px 0 10px; font-size: 21px; font-weight: 600; line-height: 1.35; }
+  .body p, .body ul, .body ol, .body blockquote { margin: 0 0 14px; }
+  .body h3, .body h4, .body h5 { margin: 18px 0 8px; font-size: 17px; font-weight: 600; line-height: 1.4; }
+  .body blockquote { padding-left: 14px; border-left: 2px solid var(--faint); color: var(--muted); }
+  .body code { padding: 1px 4px; font-size: 0.9em; background: var(--soft); border-radius: 3px; }
+  .body hr { margin: 20px 0; border: 0; border-top: 1px solid var(--faint); }
+  .empty { padding-top: 30px; color: var(--muted); }
+  .foot { margin-top: 44px; font-size: 13px; color: var(--muted); }
+
+  .editor { padding-top: 22px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  #ed-title { flex: 1 1 220px; min-width: 0; }
+  .tabs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 16px 0 8px; font-size: 14px; }
+  .tabs .on { color: var(--ink); font-weight: 600; }
+  .hint { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+  textarea.field { display: block; width: 100%; min-height: 52vh; line-height: 1.7; resize: vertical; }
+  .preview { min-height: 52vh; padding-top: 6px; }
+  .editor .end { margin-top: 14px; }
+  .grow { flex: 1; }
+  .tok { margin-top: 22px; padding: 16px; font-size: 14px; line-height: 1.6; background: var(--soft); border-radius: 4px; }
+  .tok p { margin: 0 0 10px; }
+  .tok .field { width: 100%; margin-bottom: 10px; font-size: 15px; }
+
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e6e8eb; --muted: #9aa3ab; --faint: #2c3238; --line: #3a4148; --soft: #1f252a; --link: #a9c1e8; --bg: #14181c; --err: #f0a3a3; }
+    .primary { background: #2b4a7a; border-color: #2b4a7a; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <form class="lock" id="lock" autocomplete="on">
+    <h1>Notes</h1>
+    <input class="hide" type="text" name="username" value="diary" autocomplete="username" tabindex="-1" aria-hidden="true" />
+    <label class="hide" for="pw">Passphrase</label>
+    <input class="field" id="pw" type="password" name="password" autocomplete="current-password" placeholder="Passphrase" required autofocus />
+    <label class="hide" for="pw2">Repeat passphrase</label>
+    <input class="field" id="pw2" type="password" autocomplete="new-password" placeholder="Repeat passphrase" hidden />
+    <button class="btn primary" id="go" type="submit">Open</button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+
+  <div id="view" hidden>
+    <div class="bar">
+      <span id="updated"></span>
+      <span class="actions">
+        <button class="linkbtn" id="new" type="button">New entry</button>
+        <button class="linkbtn" id="dl" type="button">Download</button>
+        <button class="linkbtn" id="close" type="button">Lock</button>
+      </span>
+    </div>
+    <p class="note" id="note" role="status" hidden></p>
+    <div id="entries"></div>
+    <p class="foot" id="foot"></p>
+
+    <form class="editor" id="editor" hidden>
+      <div class="row">
+        <label class="hide" for="ed-date">Date</label>
+        <input class="field" id="ed-date" type="date" required />
+        <label class="hide" for="ed-title">Title</label>
+        <input class="field" id="ed-title" type="text" placeholder="Title (optional)" autocomplete="off" />
+      </div>
+      <div class="tabs">
+        <button class="linkbtn on" id="ed-write" type="button">Write</button>
+        <button class="linkbtn" id="ed-prev" type="button">Preview</button>
+        <span class="hint">Markdown: **bold**, *italic*, - list, &gt; quote, # heading</span>
+      </div>
+      <label class="hide" for="ed-md">Entry</label>
+      <textarea class="field" id="ed-md" placeholder="Write here." autocomplete="off" spellcheck="true"></textarea>
+      <div class="body preview" id="ed-preview" hidden></div>
+      <div class="row end">
+        <button class="danger" id="ed-del" type="button">Delete</button>
+        <span class="grow"></span>
+        <button class="btn plain" id="ed-cancel" type="button">Cancel</button>
+        <button class="btn primary" id="ed-save" type="submit">Save</button>
+      </div>
+    </form>
+
+    <form class="tok" id="tok" hidden>
+      <p>Saving needs a GitHub token, entered once. Create a
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">fine-grained token</a>
+        with access to only the siyuan-bruce.github.io repository and Contents set to Read and write, then paste it here.
+        It is stored inside the encrypted diary, so any device that opens the diary can save.</p>
+      <label class="hide" for="tok-in">GitHub token</label>
+      <input class="field" id="tok-in" type="password" autocomplete="off" placeholder="github_pat_..." />
+      <div class="row">
+        <button class="btn primary" type="submit">Save token</button>
+        <button class="btn plain" id="tok-cancel" type="button">Cancel</button>
+        <span class="msg" id="tok-msg"></span>
+      </div>
+    </form>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://api.github.com/repos/siyuan-bruce/siyuan-bruce.github.io/contents/czlikswindqmwu/data.json';
+  var BRANCH = 'main', ITER = 600000, PAD = 4096, IDLE = 30 * 60 * 1000;
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var enc = new TextEncoder(), dec = new TextDecoder();
+  function $(id) { return document.getElementById(id); }
+
+  var pass = '', data = null, localKey = null, token = '';
+  var creating = false, editing = null, dirty = false, busy = false, pending = null, draftTimer = 0, idleTimer = 0;
+
+  /* ---------- helpers ---------- */
+  function fromB64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function toB64(u) { var s = ''; for (var i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function getLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function setLS(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dateOf(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function stamp() { var d = new Date(); return dateOf(d) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+  function longDate(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? Number(p[2]) + ' ' + MONTHS[Number(p[1]) - 1] + ' ' + p[0] : String(iso || ''); }
+  function newId() { return Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(6)), function (b) { return (b + 256).toString(16).slice(1); }).join(''); }
+  function fix(e) { return { id: String(e.id || newId()), date: String(e.date || ''), title: String(e.title || ''), md: String(e.md == null ? '' : e.md) }; }
+  function byDate(a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }
+  function find(id) { for (var i = 0; data && i < data.entries.length; i++) if (data.entries[i].id === id) return data.entries[i]; return null; }
+  function msg(t) { $('msg').textContent = t; }
+  function note(t, err) { var n = $('note'); n.textContent = t || ''; n.className = 'note' + (err ? ' err' : ''); n.hidden = !t; }
+
+  /* ---------- Markdown: everything is escaped first, so an entry can never inject HTML ---------- */
+  function inline(s) {
+    s = esc(s);
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[^*\w])\*([^*\s](?:[^*]*[^*\s])?)\*(?!\w)/g, '$1<em>$2</em>');
+    return s;
+  }
+  var HEAD = /^(#{1,3})\s+(.*)$/, RULE = /^\s*(-{3,}|\*{3,})\s*$/, QUOTE = /^>/, UL = /^\s*[-*+]\s/, OL = /^\s*\d+[.)]\s/;
+  function md(src) {
+    var lines = String(src || '').replace(/\r\n?/g, '\n').split('\n'), out = [], i = 0, m, items;
+    while (i < lines.length) {
+      var l = lines[i];
+      if (!l.trim()) { i++; continue; }
+      if ((m = l.match(HEAD))) { out.push('<h' + (m[1].length + 2) + '>' + inline(m[2]) + '</h' + (m[1].length + 2) + '>'); i++; continue; }
+      if (RULE.test(l)) { out.push('<hr />'); i++; continue; }
+      items = [];
+      if (QUOTE.test(l)) {
+        while (i < lines.length && QUOTE.test(lines[i])) items.push(lines[i++].replace(/^>\s?/, ''));
+        out.push('<blockquote>' + md(items.join('\n')) + '</blockquote>'); continue;
+      }
+      if (UL.test(l) || OL.test(l)) {
+        var re = UL.test(l) ? UL : OL, tag = re === UL ? 'ul' : 'ol';
+        while (i < lines.length && re.test(lines[i])) items.push('<li>' + inline(lines[i++].replace(/^\s*([-*+]|\d+[.)])\s+/, '')) + '</li>');
+        out.push('<' + tag + '>' + items.join('') + '</' + tag + '>'); continue;
+      }
+      do { items.push(inline(lines[i++])); }
+      while (i < lines.length && lines[i].trim() && !HEAD.test(lines[i]) && !RULE.test(lines[i]) && !QUOTE.test(lines[i]) && !UL.test(lines[i]) && !OL.test(lines[i]));
+      out.push('<p>' + items.join('<br />') + '</p>');
+    }
+    return out.join('');
+  }
+
+  /* ---------- encryption: PBKDF2-SHA256 (600,000 rounds) to AES-256-GCM ---------- */
+  async function derive(p, salt, iter) {
+    var base = await crypto.subtle.importKey('raw', enc.encode(p), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: iter }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function seal(key, bytes) {
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return { iv: toB64(iv), ct: toB64(new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, bytes))) };
+  }
+  async function unseal(key, box) { return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(box.iv) }, key, fromB64(box.ct))); }
+  async function decryptFile(f, p) { return JSON.parse(dec.decode(await unseal(await derive(p, fromB64(f.salt), f.iter), f))); }
+  async function encryptFile(obj, p) {
+    var raw = enc.encode(JSON.stringify(obj)), buf = new Uint8Array(raw.length + (PAD - raw.length % PAD) % PAD);
+    buf.fill(32); buf.set(raw);  /* pad with spaces so the file size hides the diary's length */
+    var salt = crypto.getRandomValues(new Uint8Array(16)), box = await seal(await derive(p, salt, ITER), buf);
+    return { v: 1, kdf: 'PBKDF2-SHA256', iter: ITER, salt: toB64(salt), iv: box.iv, ct: box.ct };
+  }
+
+  /* ---------- storage on GitHub ---------- */
+  function gh(accept) { var h = { Accept: accept }; if (token) h.Authorization = 'Bearer ' + token; return h; }
+  function ghError(status) {
+    var e = new Error(status === 401 ? 'GitHub did not accept the saved token (401). Paste a new one below.'
+      : status === 403 || status === 404 ? 'The token cannot write to the site (' + status + '). It needs Contents: Read and write on siyuan-bruce.github.io.'
+      : 'GitHub returned an error (' + status + '). Try again in a minute.');
+    e.token = status === 401 || status === 403 || status === 404;
+    return e;
+  }
+  async function readApi() {  /* newest copy straight from the repository; null when nothing is saved yet */
+    var r = await fetch(API + '?ref=' + BRANCH + '&t=' + Date.now(), { cache: 'no-store', headers: gh('application/vnd.github.raw+json') });
+    if (r.status === 404) return null;
+    if (!r.ok) throw ghError(r.status);
+    return r.json();
+  }
+  async function readAny() {  /* the site copy lags each save by a minute, so it is only the fallback */
+    try { return await readApi(); } catch (e) {}
+    var r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error('The diary could not be loaded. Check the connection and try again.');
+    return r.json();
+  }
+  async function getSha() {
+    var r = await fetch(API + '?ref=' + BRANCH + '&t=' + Date.now(), { cache: 'no-store', headers: gh('application/vnd.github+json') });
+    if (r.status === 404) return null;
+    if (!r.ok) throw ghError(r.status);
+    return (await r.json()).sha;
+  }
+  /* Apply one change to the newest saved copy and commit it, so entries saved on another device are kept. */
+  async function commit(change) {
+    for (var attempt = 0; attempt < 3; attempt++) {
+      var sha = await getSha(), file = sha ? await readApi() : null, cur = { v: 2, rev: 0, entries: [] };
+      if (file) {
+        try { cur = await decryptFile(file, pass); }
+        catch (e) { throw new Error('The saved diary now uses a different passphrase. Lock and open it again.'); }
+      }
+      cur.entries = (cur.entries || []).map(fix);
+      cur.token = token;
+      change(cur.entries);
+      cur.entries.sort(byDate);
+      cur.v = 2; cur.rev = (cur.rev || 0) + 1; cur.updated = stamp();
+      var body = { message: 'Update private page', content: btoa(JSON.stringify(await encryptFile(cur, pass))), branch: BRANCH };
+      if (sha) body.sha = sha;
+      var r = await fetch(API, { method: 'PUT', headers: gh('application/vnd.github+json'), body: JSON.stringify(body) });
+      if (r.ok) { data = cur; return; }
+      if (r.status !== 409 && r.status !== 422) throw ghError(r.status);
+    }
+    throw new Error('The diary changed on another device while saving. Try again.');
+  }
+
+  /* ---------- this device: an unsaved draft, encrypted with the passphrase ---------- */
+  async function initLocal() {
+    var s = getLS('diary.lsalt'), salt = s ? fromB64(s) : crypto.getRandomValues(new Uint8Array(16));
+    if (!s) setLS('diary.lsalt', toB64(salt));
+    localKey = await derive(pass, salt, ITER);
+  }
+  function touch() { dirty = true; clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 800); }
+  async function saveDraft() {
+    if (!editing || !localKey || !dirty) return;
+    var d = { id: editing.id, date: $('ed-date').value, title: $('ed-title').value, md: $('ed-md').value, at: Date.now() };
+    var box = await seal(localKey, enc.encode(JSON.stringify(d)));
+    if (editing) setLS('diary.draft', JSON.stringify(box));
+  }
+  async function offerDraft() {
+    var s = getLS('diary.draft'), d;
+    if (!s) return;
+    try { d = JSON.parse(dec.decode(await unseal(localKey, JSON.parse(s)))); } catch (e) { setLS('diary.draft', null); return; }
+    var t = new Date(d.at), n = $('note');
+    note('You have an unsaved draft from ' + t.getDate() + ' ' + MONTHS[t.getMonth()] + ', ' + pad2(t.getHours()) + ':' + pad2(t.getMinutes()) + '. ');
+    [['Resume', function () { openEditor(find(d.id), d); }], ['Discard', function () { setLS('diary.draft', null); note(''); }]].forEach(function (a, k) {
+      if (k) n.appendChild(document.createTextNode(' · '));
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'linkbtn'; b.textContent = a[0]; b.onclick = a[1]; n.appendChild(b);
+    });
+  }
+
+  /* ---------- views ---------- */
+  function render() {
+    var list = data.entries, html = '';
+    list.forEach(function (e) {
+      html += '<article class="entry"><div class="meta"><time datetime="' + esc(e.date) + '">' + esc(longDate(e.date)) + '</time>' +
+        '<button type="button" class="linkbtn edit" data-id="' + esc(e.id) + '">Edit</button></div>' +
+        (e.title ? '<h2>' + esc(e.title) + '</h2>' : '') + '<div class="body">' + md(e.md) + '</div></article>';
+    });
+    $('entries').innerHTML = html || '<p class="empty">No entries yet. Start with New entry.</p>';
+    $('updated').textContent = list.length + (list.length === 1 ? ' entry' : ' entries') + (data.updated ? ', updated ' + longDate(data.updated.slice(0, 10)) : '');
+    $('foot').textContent = token ? '' : 'The first save asks for a GitHub token. After that, any device that opens the diary can save.';
+  }
+  function editorMode(on) {
+    $('editor').hidden = !on; $('entries').hidden = on; $('foot').hidden = on; $('new').hidden = on; $('dl').hidden = on;
+    if (!on) $('tok').hidden = true;
+  }
+  function showTab(preview) {
+    $('ed-write').className = 'linkbtn' + (preview ? '' : ' on');
+    $('ed-prev').className = 'linkbtn' + (preview ? ' on' : '');
+    if (preview) $('ed-preview').innerHTML = md($('ed-md').value) || '<p class="empty">Nothing to preview yet.</p>';
+    $('ed-md').hidden = preview; $('ed-preview').hidden = !preview;
+  }
+  function openEditor(e, draft) {
+    editing = { id: (draft && draft.id) || (e && e.id) || null };
+    var src = draft || e || { date: dateOf(new Date()), title: '', md: '' };
+    $('ed-date').value = src.date; $('ed-title').value = src.title; $('ed-md').value = src.md;
+    $('ed-del').hidden = !(editing.id && find(editing.id));
+    dirty = !!draft;
+    showTab(false); editorMode(true); note('');
+    window.scrollTo(0, 0);
+    $('ed-md').focus();
+  }
+  function closeEditor() { editing = null; dirty = false; clearTimeout(draftTimer); setLS('diary.draft', null); editorMode(false); }
+  function setBusy(on) { busy = on; ['ed-save', 'ed-cancel', 'ed-del'].forEach(function (id) { $(id).disabled = on; }); }
+  function askToken(then) { pending = then; $('tok').hidden = false; $('tok-in').focus(); }
+  async function run(label, change, done) {
+    if (busy) return;
+    var again = function () { run(label, change, done); };
+    if (!token) { askToken(again); return; }
+    setBusy(true); note(label);
+    try { await commit(change); closeEditor(); render(); note(done); }
+    catch (err) { note(err.message, true); if (err.token) askToken(again); }
+    setBusy(false);
+  }
+  function lock() { dirty = false; pass = ''; token = ''; data = null; localKey = null; $('entries').innerHTML = ''; location.replace(location.pathname); }
+  function idle() { clearTimeout(idleTimer); idleTimer = setTimeout(function () { (dirty ? saveDraft() : Promise.resolve()).then(lock); }, IDLE); }
+
+  /* ---------- events ---------- */
+  $('lock').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var p = $('pw').value;
+    if (creating && p.length < 12) { msg('Use at least 12 characters; four random words work well.'); return; }
+    if (creating && p !== $('pw2').value) { msg('The two passphrases differ.'); return; }
+    $('go').disabled = true; msg('Opening…');
+    try {
+      var file = creating ? null : await readAny();
+      if (!file && !creating) {
+        creating = true; $('pw2').hidden = false; $('go').textContent = 'Create';
+        msg('Nothing is saved here yet. Choose a passphrase and repeat it.'); $('pw2').focus();
+      } else {
+        if (file) { try { data = await decryptFile(file, p); } catch (e) { throw new Error('That passphrase did not work.'); } }
+        else data = { v: 2, rev: 0, entries: [] };
+        data.entries = (data.entries || []).map(fix).sort(byDate);
+        token = String(data.token || '');
+        pass = p; $('pw').value = ''; $('pw2').value = '';
+        await initLocal();
+        $('lock').hidden = true; $('view').hidden = false; msg('');
+        render(); idle(); await offerDraft();
+      }
+    } catch (err) { msg(err.message); $('pw').select(); }
+    $('go').disabled = false;
+  });
+
+  $('new').addEventListener('click', function () { openEditor(null); });
+  $('entries').addEventListener('click', function (ev) { var b = ev.target.closest('.edit'); if (b) openEditor(find(b.getAttribute('data-id'))); });
+  ['ed-date', 'ed-title', 'ed-md'].forEach(function (id) { $(id).addEventListener('input', touch); });
+  $('ed-write').addEventListener('click', function () { showTab(false); $('ed-md').focus(); });
+  $('ed-prev').addEventListener('click', function () { showTab(true); });
+  $('editor').addEventListener('keydown', function (ev) { if ((ev.metaKey || ev.ctrlKey) && ev.key === 's') { ev.preventDefault(); $('ed-save').click(); } });
+  $('editor').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var entry = { id: editing.id || newId(), date: $('ed-date').value || dateOf(new Date()), title: $('ed-title').value.trim(), md: $('ed-md').value.replace(/\s+$/, '') };
+    if (!entry.md && !entry.title) { note('Write something first.', true); return; }
+    editing.id = entry.id;
+    run('Saving…', function (list) {
+      for (var i = 0; i < list.length; i++) if (list[i].id === entry.id) { list[i] = entry; return; }
+      list.unshift(entry);
+    }, 'Saved.');
+  });
+  $('ed-del').addEventListener('click', function () {
+    var id = editing && editing.id;
+    if (!id || !confirm('Delete this entry?')) return;
+    run('Deleting…', function (list) { for (var i = 0; i < list.length; i++) if (list[i].id === id) { list.splice(i, 1); return; } }, 'Deleted.');
+  });
+  $('ed-cancel').addEventListener('click', function () {
+    if (dirty && !confirm('Discard the changes to this entry?')) return;
+    closeEditor(); render(); note('');
+  });
+  $('tok').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var t = $('tok-in').value.trim();
+    if (!/^(github_pat_|ghp_)\w{20,}$/.test(t)) { $('tok-msg').textContent = 'That does not look like a GitHub token.'; return; }
+    token = t; $('tok-in').value = ''; $('tok-msg').textContent = ''; $('tok').hidden = true;
+    var p = pending; pending = null;
+    if (p) p(); else note('The token will be stored with your next save.');
+  });
+  $('tok-cancel').addEventListener('click', function () { pending = null; $('tok-in').value = ''; $('tok').hidden = true; });
+  $('dl').addEventListener('click', function () {
+    var text = data.entries.map(function (e) { return '## ' + e.date + (e.title ? ' ' + e.title : '') + '\n\n' + e.md + '\n'; }).join('\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown;charset=utf-8' }));
+    a.download = 'diary-' + dateOf(new Date()) + '.md';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  });
+  $('close').addEventListener('click', function () { (dirty ? saveDraft() : Promise.resolve()).then(lock); });
+  ['keydown', 'pointerdown'].forEach(function (t) { addEventListener(t, function () { if (pass) idle(); }, { passive: true }); });
+  addEventListener('beforeunload', function (ev) { if (dirty) { saveDraft(); ev.preventDefault(); ev.returnValue = ''; } });
+})();
+</script>
+</body>
+</html>
