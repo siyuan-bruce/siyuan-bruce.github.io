@@ -10,14 +10,14 @@ sitemap: false
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
 <meta name="referrer" content="no-referrer" />
 <!-- script-src holds the hash of the one inline script; after editing the script, run publish_diary.py --rehash -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eVo3BauGl33aV9LEI+Od+WIYPrqOnWcne0/Duo2w1fM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com; img-src 'self' data:; form-action 'none'; base-uri 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-31cgdSvmQRtai9no9Rl34Qqh5KbkK6kLq9orgdk8U94='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com; img-src 'self' data:; form-action 'none'; base-uri 'none'" />
 <title>Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,400;8..144,600&display=swap" rel="stylesheet" />
 <style>
   /* A private page: data.json holds AES-GCM ciphertext, decrypted and re-encrypted in the browser with the
-     passphrase. Saving commits the new ciphertext through the GitHub API with a token stored inside the encrypted diary. */
+     passphrase. Saving needs no credentials here: the page copies the new ciphertext, and Bruce pastes it into GitHub's editor. */
   :root { --ink: #1f2328; --muted: #6a7178; --faint: #e6e8eb; --line: #c9ced3; --soft: #f3f5f7; --link: #1d3b6e; --bg: #fff; --err: #9b2c2c; }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -56,7 +56,6 @@ sitemap: false
   .body code { padding: 1px 4px; font-size: 0.9em; background: var(--soft); border-radius: 3px; }
   .body hr { margin: 20px 0; border: 0; border-top: 1px solid var(--faint); }
   .empty { padding-top: 30px; color: var(--muted); }
-  .foot { margin-top: 44px; font-size: 13px; color: var(--muted); }
 
   .editor { padding-top: 22px; }
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -68,9 +67,13 @@ sitemap: false
   .preview { min-height: 52vh; padding-top: 6px; }
   .editor .end { margin-top: 14px; }
   .grow { flex: 1; }
-  .tok { margin-top: 22px; padding: 16px; font-size: 14px; line-height: 1.6; background: var(--soft); border-radius: 4px; }
-  .tok p { margin: 0 0 10px; }
-  .tok .field { width: 100%; margin-bottom: 10px; font-size: 15px; }
+  .paste { margin: 16px 0 0; padding: 14px 16px; font-size: 14.5px; line-height: 1.6; background: var(--soft); border-radius: 4px; }
+  .paste p { margin: 0 0 8px; }
+  .paste ol { margin: 0 0 8px; padding-left: 20px; }
+  .paste li { margin-bottom: 8px; }
+  .paste .btn { margin-right: 10px; padding: 4px 12px; font-size: 14px; }
+  .paste textarea.field { min-height: 0; height: 96px; margin-bottom: 8px; font: 12px/1.4 ui-monospace, Menlo, monospace; }
+  .small { font-size: 13px; color: var(--muted); }
 
   @media (prefers-color-scheme: dark) {
     :root { --ink: #e6e8eb; --muted: #9aa3ab; --faint: #2c3238; --line: #3a4148; --soft: #1f252a; --link: #a9c1e8; --bg: #14181c; --err: #f0a3a3; }
@@ -101,8 +104,19 @@ sitemap: false
       </span>
     </div>
     <p class="note" id="note" role="status" hidden></p>
+    <div class="paste" id="paste" hidden>
+      <p id="paste-head"></p>
+      <ol>
+        <li><button class="btn primary" id="copy" type="button">Copy encrypted diary</button><span class="small" id="copy-msg"></span></li>
+        <li><a id="gh" href="https://github.com/siyuan-bruce/siyuan-bruce.github.io/edit/main/czlikswindqmwu/data.json" target="_blank" rel="noopener noreferrer">Open GitHub's editor</a>,
+          select all the text there and paste over it, then click Commit changes, and Commit changes again in the box that opens.</li>
+      </ol>
+      <label class="hide" for="paste-text">Encrypted diary</label>
+      <textarea class="field" id="paste-text" readonly hidden></textarea>
+      <p class="small">This page confirms when GitHub has it. Until then the change stays on this device.
+        <button class="linkbtn" id="discard" type="button">Discard</button></p>
+    </div>
     <div id="entries"></div>
-    <p class="foot" id="foot"></p>
 
     <form class="editor" id="editor" hidden>
       <div class="row">
@@ -127,19 +141,6 @@ sitemap: false
       </div>
     </form>
 
-    <form class="tok" id="tok" hidden>
-      <p>Saving needs a GitHub token, entered once. Create a
-        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">fine-grained token</a>
-        with access to only the siyuan-bruce.github.io repository and Contents set to Read and write, then paste it here.
-        It is stored inside the encrypted diary, so any device that opens the diary can save.</p>
-      <label class="hide" for="tok-in">GitHub token</label>
-      <input class="field" id="tok-in" type="password" autocomplete="off" placeholder="github_pat_..." />
-      <div class="row">
-        <button class="btn primary" type="submit">Save token</button>
-        <button class="btn plain" id="tok-cancel" type="button">Cancel</button>
-        <span class="msg" id="tok-msg"></span>
-      </div>
-    </form>
   </div>
 </main>
 <script>
@@ -151,8 +152,9 @@ sitemap: false
   var enc = new TextEncoder(), dec = new TextDecoder();
   function $(id) { return document.getElementById(id); }
 
-  var pass = '', data = null, localKey = null, token = '';
-  var creating = false, editing = null, dirty = false, busy = false, pending = null, draftTimer = 0, idleTimer = 0;
+  var pass = '', base = null, data = null, localKey = null;
+  var liveIv = '', known = {}, ops = [], outText = '', outData = null, sentIv = '', checking = false, watchTimer = 0;
+  var creating = false, editing = null, dirty = false, busy = false, draftTimer = 0, idleTimer = 0;
 
   /* ---------- helpers ---------- */
   function fromB64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
@@ -223,54 +225,71 @@ sitemap: false
     return { v: 1, kdf: 'PBKDF2-SHA256', iter: ITER, salt: toB64(salt), iv: box.iv, ct: box.ct };
   }
 
-  /* ---------- storage on GitHub ---------- */
-  function gh(accept) { var h = { Accept: accept }; if (token) h.Authorization = 'Bearer ' + token; return h; }
-  function ghError(status) {
-    var e = new Error(status === 401 ? 'GitHub did not accept the saved token (401). Paste a new one below.'
-      : status === 403 || status === 404 ? 'The token cannot write to the site (' + status + '). It needs Contents: Read and write on siyuan-bruce.github.io.'
-      : 'GitHub returned an error (' + status + '). Try again in a minute.');
-    e.token = status === 401 || status === 403 || status === 404;
-    return e;
-  }
-  async function readApi() {  /* newest copy straight from the repository; null when nothing is saved yet */
-    var r = await fetch(API + '?ref=' + BRANCH + '&t=' + Date.now(), { cache: 'no-store', headers: gh('application/vnd.github.raw+json') });
+  /* ---------- reading the saved diary: public ciphertext, so no credentials ---------- */
+  function usable(f) { return f && typeof f === 'object' && f.ct && f.iv && f.salt ? f : null; }  /* {"v":0} means nothing is saved yet */
+  async function getFile(url) {
+    var r = await fetch(url, { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' } });
     if (r.status === 404) return null;
-    if (!r.ok) throw ghError(r.status);
-    return r.json();
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    var t = await r.text();
+    try { return usable(JSON.parse(t)); } catch (e) { throw new Error('damaged'); }
   }
-  async function readAny() {  /* the site copy lags each save by a minute, so it is only the fallback */
-    try { return await readApi(); } catch (e) {}
-    var r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
-    if (r.status === 404) return null;
-    if (!r.ok) throw new Error('The diary could not be loaded. Check the connection and try again.');
-    return r.json();
+  function damaged() { return new Error('The diary file on GitHub is not a valid diary. Open its history on GitHub and restore the last good version.'); }
+  async function readAny() {  /* the repository copy first: the site copy lags each commit by a minute */
+    try { return await getFile(API + '?ref=' + BRANCH + '&t=' + Date.now()); }
+    catch (e) { if (e.message === 'damaged') throw damaged(); }
+    try { return await getFile('data.json?t=' + Date.now()); }
+    catch (e) { throw e.message === 'damaged' ? damaged() : new Error('The diary could not be loaded. Check the connection and try again.'); }
   }
-  async function getSha() {
-    var r = await fetch(API + '?ref=' + BRANCH + '&t=' + Date.now(), { cache: 'no-store', headers: gh('application/vnd.github+json') });
-    if (r.status === 404) return null;
-    if (!r.ok) throw ghError(r.status);
-    return (await r.json()).sha;
+  function norm(p) { return { v: 2, rev: Number(p.rev) || 0, updated: String(p.updated || ''), entries: (p.entries || []).map(fix) }; }
+
+  /* ---------- changes not yet on GitHub: each one replaces or deletes an entry by id, so it can be re-applied safely ---------- */
+  function keyOf(op) { return op.e ? op.e.id : op.id; }
+  function apply(list, op) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === keyOf(op)) { if (op.e) list[i] = op.e; else list.splice(i, 1); return; }
+    if (op.e) list.push(op.e);
   }
-  /* Apply one change to the newest saved copy and commit it, so entries saved on another device are kept. */
-  async function commit(change) {
-    for (var attempt = 0; attempt < 3; attempt++) {
-      var sha = await getSha(), file = sha ? await readApi() : null, cur = { v: 2, rev: 0, entries: [] };
-      if (file) {
-        try { cur = await decryptFile(file, pass); }
-        catch (e) { throw new Error('The saved diary now uses a different passphrase. Lock and open it again.'); }
-      }
-      cur.entries = (cur.entries || []).map(fix);
-      cur.token = token;
-      change(cur.entries);
-      cur.entries.sort(byDate);
-      cur.v = 2; cur.rev = (cur.rev || 0) + 1; cur.updated = stamp();
-      var body = { message: 'Update private page', content: btoa(JSON.stringify(await encryptFile(cur, pass))), branch: BRANCH };
-      if (sha) body.sha = sha;
-      var r = await fetch(API, { method: 'PUT', headers: gh('application/vnd.github+json'), body: JSON.stringify(body) });
-      if (r.ok) { data = cur; return; }
-      if (r.status !== 409 && r.status !== 422) throw ghError(r.status);
+  function holds(list, op) {  /* true when the saved diary already has this change */
+    for (var i = 0; i < list.length; i++) if (list[i].id === keyOf(op)) return !!op.e && list[i].date === op.e.date && list[i].title === op.e.title && list[i].md === op.e.md;
+    return !op.e;
+  }
+  function view() {
+    ops = ops.filter(function (op) { return !holds(base.entries, op); });
+    var list = base.entries.slice();
+    ops.forEach(function (op) { apply(list, op); });
+    data = { rev: base.rev, updated: base.updated, entries: list.sort(byDate) };
+  }
+  async function persist() {
+    if (!ops.length) { setLS('diary.pending', null); return; }
+    setLS('diary.pending', JSON.stringify(await seal(localKey, enc.encode(JSON.stringify({ ops: ops, at: Date.now() })))));
+  }
+  async function loadPending() {
+    var s = getLS('diary.pending'), got = [];
+    if (s) { try { got = JSON.parse(dec.decode(await unseal(localKey, JSON.parse(s)))).ops || []; } catch (e) { got = []; } }
+    ops = got.filter(function (op) { return op && (op.e || op.id); }).map(function (op) { return op.e ? { e: fix(op.e) } : { id: String(op.id) }; });
+  }
+  /* Take the newest saved file. A copy older than what this page holds (the site copy can lag) is ignored. */
+  async function pull() {
+    var f = await readAny(), p;
+    if (!f || f.iv === liveIv) return false;
+    if (f.iv === sentIv && outData) p = outData;
+    else if (known[f.iv] !== undefined) return false;
+    else {
+      try { p = await decryptFile(f, pass); }
+      catch (e) { var x = new Error('The saved diary now uses a different passphrase. Lock and open it again.'); x.stop = true; throw x; }
+      known[f.iv] = Number(p.rev) || 0;
+      if (known[f.iv] < base.rev) return false;
     }
-    throw new Error('The diary changed on another device while saving. Try again.');
+    base = norm(p); liveIv = f.iv; known[f.iv] = base.rev;
+    if (f.iv !== sentIv) { outText = ''; outData = null; sentIv = ''; }
+    view(); await persist();
+    return true;
+  }
+  /* The file to paste into GitHub: the saved diary plus every change not yet there. */
+  async function prepare() {
+    var d = { v: 2, rev: base.rev + 1, updated: stamp(), entries: data.entries };
+    var f = await encryptFile(d, pass);
+    outText = JSON.stringify(f); outData = d; sentIv = f.iv;
   }
 
   /* ---------- this device: an unsaved draft, encrypted with the passphrase ---------- */
@@ -308,11 +327,10 @@ sitemap: false
     });
     $('entries').innerHTML = html || '<p class="empty">No entries yet. Start with New entry.</p>';
     $('updated').textContent = list.length + (list.length === 1 ? ' entry' : ' entries') + (data.updated ? ', updated ' + longDate(data.updated.slice(0, 10)) : '');
-    $('foot').textContent = token ? '' : 'The first save asks for a GitHub token. After that, any device that opens the diary can save.';
   }
   function editorMode(on) {
-    $('editor').hidden = !on; $('entries').hidden = on; $('foot').hidden = on; $('new').hidden = on; $('dl').hidden = on;
-    if (!on) $('tok').hidden = true;
+    $('editor').hidden = !on; $('entries').hidden = on; $('new').hidden = on; $('dl').hidden = on;
+    $('paste').hidden = on || !ops.length;
   }
   function showTab(preview) {
     $('ed-write').className = 'linkbtn' + (preview ? '' : ' on');
@@ -332,17 +350,43 @@ sitemap: false
   }
   function closeEditor() { editing = null; dirty = false; clearTimeout(draftTimer); setLS('diary.draft', null); editorMode(false); }
   function setBusy(on) { busy = on; ['ed-save', 'ed-cancel', 'ed-del'].forEach(function (id) { $(id).disabled = on; }); }
-  function askToken(then) { pending = then; $('tok').hidden = false; $('tok-in').focus(); }
-  async function run(label, change, done) {
+  function showPaste() {
+    var n = ops.length;
+    $('paste').hidden = !n || !!editing;
+    if (!n) return;
+    $('paste-head').textContent = (n === 1 ? '1 change is' : n + ' changes are') + ' saved on this device but not yet on GitHub.';
+    $('copy').disabled = !outText; $('copy-msg').textContent = ''; $('paste-text').hidden = true;
+  }
+  async function save(op) {
     if (busy) return;
-    var again = function () { run(label, change, done); };
-    if (!token) { askToken(again); return; }
-    setBusy(true); note(label);
-    try { await commit(change); closeEditor(); render(); note(done); }
-    catch (err) { note(err.message, true); if (err.token) askToken(again); }
+    setBusy(true); note('Encrypting…');
+    while (checking) await new Promise(function (r) { setTimeout(r, 100); });
+    try {
+      try { await pull(); } catch (e) { if (e.stop) throw e; }  /* offline: build on what this device has */
+      ops = ops.filter(function (o) { return keyOf(o) !== keyOf(op); });
+      ops.push(op); view();
+      if (ops.length) await prepare(); else { outText = ''; outData = null; sentIv = ''; }
+      await persist();
+      closeEditor(); render(); showPaste();
+      note(ops.length ? '' : 'Nothing changed.');
+    } catch (err) { note(err.message, true); }
     setBusy(false);
   }
-  function lock() { dirty = false; pass = ''; token = ''; data = null; localKey = null; $('entries').innerHTML = ''; location.replace(location.pathname); }
+  /* After a paste on GitHub: notice the new file and confirm, or rebuild the paste if another device saved first. */
+  async function check() {
+    if (!pass || !ops.length || checking || busy) return;
+    checking = true;
+    try {
+      if (await pull()) {
+        if (!ops.length) { stopWatch(); render(); showPaste(); note('Saved on GitHub.'); }
+        else { if (!outText) { showPaste(); await prepare(); } render(); showPaste(); }
+      }
+    } catch (e) { if (e.stop) note(e.message, true); }
+    checking = false;
+  }
+  function startWatch() { stopWatch(); var n = 0; watchTimer = setInterval(function () { if (++n > 12 || !ops.length) stopWatch(); else check(); }, 25000); }
+  function stopWatch() { clearInterval(watchTimer); watchTimer = 0; }
+  function lock() { dirty = false; pass = ''; base = null; data = null; ops = []; outText = ''; outData = null; localKey = null; $('entries').innerHTML = ''; location.replace(location.pathname); }
   function idle() { clearTimeout(idleTimer); idleTimer = setTimeout(function () { (dirty ? saveDraft() : Promise.resolve()).then(lock); }, IDLE); }
 
   /* ---------- events ---------- */
@@ -358,14 +402,15 @@ sitemap: false
         creating = true; $('pw2').hidden = false; $('go').textContent = 'Create';
         msg('Nothing is saved here yet. Choose a passphrase and repeat it.'); $('pw2').focus();
       } else {
-        if (file) { try { data = await decryptFile(file, p); } catch (e) { throw new Error('That passphrase did not work.'); } }
-        else data = { v: 2, rev: 0, entries: [] };
-        data.entries = (data.entries || []).map(fix).sort(byDate);
-        token = String(data.token || '');
+        var saved = {};
+        if (file) { try { saved = await decryptFile(file, p); } catch (e) { throw new Error('That passphrase did not work.'); } liveIv = file.iv; }
+        base = norm(saved); known[liveIv] = base.rev;
         pass = p; $('pw').value = ''; $('pw2').value = '';
-        await initLocal();
+        await initLocal(); await loadPending(); view();
+        if (ops.length) await prepare();
+        await persist();
         $('lock').hidden = true; $('view').hidden = false; msg('');
-        render(); idle(); await offerDraft();
+        render(); showPaste(); idle(); await offerDraft();
       }
     } catch (err) { msg(err.message); $('pw').select(); }
     $('go').disabled = false;
@@ -382,29 +427,36 @@ sitemap: false
     var entry = { id: editing.id || newId(), date: $('ed-date').value || dateOf(new Date()), title: $('ed-title').value.trim(), md: $('ed-md').value.replace(/\s+$/, '') };
     if (!entry.md && !entry.title) { note('Write something first.', true); return; }
     editing.id = entry.id;
-    run('Saving…', function (list) {
-      for (var i = 0; i < list.length; i++) if (list[i].id === entry.id) { list[i] = entry; return; }
-      list.unshift(entry);
-    }, 'Saved.');
+    save({ e: fix(entry) });
   });
   $('ed-del').addEventListener('click', function () {
     var id = editing && editing.id;
     if (!id || !confirm('Delete this entry?')) return;
-    run('Deleting…', function (list) { for (var i = 0; i < list.length; i++) if (list[i].id === id) { list.splice(i, 1); return; } }, 'Deleted.');
+    save({ id: id });
   });
   $('ed-cancel').addEventListener('click', function () {
     if (dirty && !confirm('Discard the changes to this entry?')) return;
     closeEditor(); render(); note('');
   });
-  $('tok').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var t = $('tok-in').value.trim();
-    if (!/^(github_pat_|ghp_)\w{20,}$/.test(t)) { $('tok-msg').textContent = 'That does not look like a GitHub token.'; return; }
-    token = t; $('tok-in').value = ''; $('tok-msg').textContent = ''; $('tok').hidden = true;
-    var p = pending; pending = null;
-    if (p) p(); else note('The token will be stored with your next save.');
+  $('copy').addEventListener('click', function () {
+    if (!outText) return;
+    var ok = function () { $('paste-text').hidden = true; $('copy-msg').textContent = 'Copied. Now open GitHub.'; startWatch(); };
+    var byHand = function () {
+      var t = $('paste-text'), copied = false;
+      t.value = outText; t.hidden = false; t.focus(); t.select();
+      try { copied = document.execCommand('copy'); } catch (e) {}
+      if (copied) ok(); else $('copy-msg').textContent = 'Copy the selected text below by hand.';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(outText).then(ok, byHand); else byHand();
   });
-  $('tok-cancel').addEventListener('click', function () { pending = null; $('tok-in').value = ''; $('tok').hidden = true; });
+  $('gh').addEventListener('click', function () { startWatch(); });
+  $('discard').addEventListener('click', function () {
+    if (!confirm('Discard the changes that are not on GitHub yet?')) return;
+    ops = []; outText = ''; outData = null; sentIv = ''; stopWatch();
+    persist(); view(); render(); showPaste(); note('');
+  });
+  addEventListener('focus', check);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
   $('dl').addEventListener('click', function () {
     var text = data.entries.map(function (e) { return '## ' + e.date + (e.title ? ' ' + e.title : '') + '\n\n' + e.md + '\n'; }).join('\n');
     var a = document.createElement('a');
