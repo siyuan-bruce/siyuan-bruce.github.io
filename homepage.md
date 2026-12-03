@@ -28,11 +28,6 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
 <head>
 <style>
   /* Base styles */
-  .container {
-    width: 100%;
-    text-align: center;
-  }
-
   body {
     line-height: 1.6;
     background-color: #ffffff;
@@ -41,192 +36,10 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
     padding: 0;
   }
 
-  .profile-image {
-    width: 100%;
-    max-width: 260px;
-    margin: 10px auto;
-  }
-
-  .profile-image img {
-    width: 100%;
-    max-width: 260px;
-    border-radius: 4px;
-    border: 1px solid #ddd;
-  }
-
-  /* Hidden gallery entrance on the profile photo */
-  .profile-photo-link {
-    position: relative;
-    display: block;
-  }
-
-  .profile-photo-link img {
-    display: block;
-    transition: filter 0.2s ease;
-  }
-
-  .photo-gallery-badge {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.92);
-    color: #1e3a6e;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
-    opacity: 0;
-    transform: translateY(4px);
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    pointer-events: none;
-  }
-
-  .profile-photo-link:hover img,
-  .profile-photo-link:focus-visible img {
-    filter: brightness(0.94);
-  }
-
-  .profile-photo-link:hover .photo-gallery-badge,
-  .profile-photo-link:focus-visible .photo-gallery-badge {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Touch screens have no hover, so keep the badge faintly visible there */
-  @media (hover: none) {
-    .photo-gallery-badge {
-      opacity: 0.8;
-      transform: none;
-    }
-  }
-
   .profile-text {
     margin: 10px;
     text-align: justify;
     text-justify: inter-word;
-  }
-
-  /* 2026-11-21 (Bruce): keep the banner, less wide; centered with white space around it.
-     780px: the column every page and the top bar share */
-  .homepage-banner {
-    max-width: 780px;
-    margin: 32px auto 36px;
-  }
-
-  .homepage-banner picture {
-    display: block;
-  }
-
-  .homepage-banner img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 4px;
-  }
-
-  /* Hide the banner on mobile to save vertical space */
-  @media (max-width: 600px) {
-    .homepage-banner {
-      display: none;
-    }
-  }
-
-  .profile-sidebar {
-    margin-top: 14px;
-    font-size: 13px;
-    color: #444;
-    line-height: 1.6;
-    text-align: left;
-  }
-
-  .profile-sidebar .affil-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 6px;
-    padding: 5px 0;
-    border-bottom: 1px solid #f0f0f0;
-    color: #333;
-    font-size: 13px;
-  }
-
-  .profile-sidebar .affil-row:has(+ .contact-email) {
-    border-bottom: none;
-    margin-bottom: 8px;
-  }
-
-  .profile-sidebar .affil-icon {
-    flex-shrink: 0;
-    width: 16px;
-    text-align: center;
-    color: #1e3a6e;
-    font-size: 12px;
-    margin-top: 2px;
-  }
-
-  .profile-sidebar .link-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
-  }
-
-  .profile-sidebar .link-row a {
-    color: #1e3a6e;
-    text-decoration: none;
-    font-size: 12.5px;
-    padding: 3px 9px;
-    border: 1px solid #c5d0e0;
-    border-radius: 3px;
-    background: #fff;
-    transition: background 0.15s;
-  }
-
-  .profile-sidebar .link-row a:hover {
-    background: #f0f4fb;
-    text-decoration: none;
-  }
-
-  .profile-sidebar .sidebar-name {
-    font-size: 15px;
-    font-weight: 700;
-    color: #111;
-    margin-bottom: 10px;
-    line-height: 1.35;
-  }
-
-  .profile-sidebar .sidebar-name .chinese-name {
-    font-weight: 600;
-    color: #444;
-  }
-
-  .profile-sidebar .contact-email {
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid #f0f0f0;
-    font-size: 12.5px;
-    line-height: 1.5;
-  }
-
-  .profile-sidebar .contact-email a {
-    color: #1e3a6e;
-    text-decoration: none;
-    word-break: break-all;
-  }
-
-  .profile-sidebar .contact-email a:hover {
-    text-decoration: underline;
-  }
-
-  .profile-sidebar .contact-email .label {
-    display: block;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #888;
-    margin-bottom: 4px;
   }
 
   ul {
@@ -517,25 +330,6 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
 
   /* Desktop layout */
   @media screen and (min-width: 600px) {
-    .container {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-
-    .profile-image {
-      flex: 1 1 auto;
-      max-width: 260px;
-      margin: 0 0 0 24px;
-      order: 2;
-    }
-
-    .profile-text {
-      margin-top: 0;
-      order: 1;
-      flex: 70%;
-    }
-
     .card {
       display: flex;
       background-color: #fff;
@@ -831,13 +625,10 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
   }
 
   /* 2026-11-21 (Bruce): "the homepage text are too wider". One centered column whose text
-     edges line up with the 780px banner (800px less the 10px side margins of each block) */
+     edges line up with the 780px column (800px less the 10px side margins of each block) */
   .article__content { max-width: 800px; margin-left: auto; margin-right: auto; }
   @media (max-width: 600px) {
     .article__content { margin-left: -10px; margin-right: -10px; }
-  }
-  @media screen and (min-width: 600px) {
-    .profile-image { margin-right: 10px; }
   }
 
   /* 2026-11-21 (Bruce): "go ahead and apply Calm". Same content and order; one emphasis,
@@ -845,11 +636,6 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
   .profile-text { text-align: left !important; }
   .profile-text p { margin-bottom: 18px; }
   .profile-text a { font-weight: 400 !important; }
-  .profile-sidebar .sidebar-name, .profile-sidebar .affil-icon { display: none; }
-  .profile-sidebar .affil-row { border-bottom: 0; padding: 2px 0; font-size: 13.5px; }
-  .profile-sidebar .contact-email a { font-weight: 400; }
-  .profile-sidebar .link-row { gap: 4px 16px; margin-top: 12px; }
-  .profile-sidebar .link-row a { border: 0; padding: 0; background: none; font-size: 13.5px; font-weight: 400; }
   /* 2026-11-21 (Bruce): homepage section headings in the shared .sec style (site-pages.css): space and a hairline above */
   .article__content .talks-heading, .article__content .cv-heading { display: block; margin: 56px 10px 14px; padding: 36px 0 0 !important; border: 0 !important; border-top: 1px solid #e7e9ed !important; font-size: 20px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; color: #1a1a1a; }
   .talks-grid { gap: 0; margin-top: 0; }
@@ -868,52 +654,98 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
     .talk-date { flex-basis: 96px; }
     .talks-grid { margin-left: 10px; margin-right: 10px; }
   }
-  /* 2026-11-23 (Bruce): sidebar is the email and three links only, so it sits right under the photo */
-  .profile-sidebar .contact-email { margin-top: 0; padding-top: 0; border-top: 0; }
-  /* 2026-11-23 (Bruce): on phones the photo was full width and pushed the bio below the first screen.
-     The photo shrinks to a small card beside the email and links, and the bio starts on the first screen. */
+  /* 2026-12-03 (Bruce): "1 with A". The banner and the photo sidebar became one slate band across the page:
+     name, roles and links on the left, and on the right a 3:4 photo frame that changes every 5 seconds and
+     opens the gallery. Site serif, left-aligned text, a caption with a counter and a progress line. */
+  html, body { overflow-x: clip; }
+  .home-hero { width: 100vw; margin-left: calc(50% - 50vw); background: #15263f; color: #eef1f5; }
+  .home-hero-inner { display: grid; grid-template-columns: 1fr 252px; gap: 44px; align-items: center; max-width: 812px; margin: 0 auto; padding: 40px 16px 36px; box-sizing: border-box; }
+  .home-hero a { color: #c3d2ea !important; font-weight: 400 !important; text-decoration: none; border-bottom: 1px solid rgba(195, 210, 234, 0.35); }
+  .home-hero a:hover { color: #c3d2ea; text-decoration: none; border-bottom-color: #c3d2ea; }
+  .article__content .home-hero-name { margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 34px; font-weight: 600; line-height: 1.15; letter-spacing: -0.005em; color: #fff; }
+  .home-hero-cn { margin-left: 8px; font-size: 20px; font-weight: 400; letter-spacing: 0.06em; color: rgba(238, 241, 245, 0.72); }
+  .home-hero-role { margin: 12px 0 0; font-size: 15.5px; line-height: 1.6; color: rgba(238, 241, 245, 0.72); }
+  .home-hero-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 20px 0 0; font-size: 14px; }
+  .home-hero-frame { margin: 0; }
+  .home-hero a.home-hero-photos { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #0e1b2e; border: 0; }
+  .home-hero-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.1s ease; }
+  .home-hero-photos img.on { opacity: 1; }
+  .home-hero-bar { height: 2px; margin-top: 8px; background: rgba(255, 255, 255, 0.14); }
+  .home-hero-bar i { display: block; width: 0; height: 100%; background: rgba(255, 255, 255, 0.7); }
+  .home-hero-bar i.run { width: 100%; transition: width 5s linear; }
+  .home-hero-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 9px; font-size: 12.5px; line-height: 1.45; color: rgba(238, 241, 245, 0.72); }
+  .home-hero-cap { min-height: 2.9em; }
+  .home-hero-count { white-space: nowrap; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+  .profile-text { margin-top: 32px; }
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero-photos img { transition: none; }
+    .home-hero-bar { display: none; }
+  }
+  /* Phones: the photo runs the full width of the band in a 3:2 crop, above the name
+     (Bruce, 2026-12-03: "the photo should be larger") */
   @media (max-width: 600px) {
-    .profile-image { display: flex; align-items: flex-start; gap: 16px; width: auto; max-width: none; margin: 6px 10px 22px; }
-    .profile-photo-link { flex: 0 0 96px; }
-    .profile-image img { max-width: 96px; }
-    .profile-photo-link .photo-gallery-badge { display: none; }
-    .profile-sidebar { flex: 1 1 auto; min-width: 0; margin-top: 2px; }
-    .profile-sidebar .link-row { margin-top: 8px; }
+    .home-hero-inner { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 16px 16px 24px; }
+    .home-hero-frame { order: -1; }
+    .home-hero a.home-hero-photos { aspect-ratio: 3 / 2; }
+    .home-hero-cap { min-height: 0; }
+    .home-hero-meta { margin-top: 7px; font-size: 12px; }
+    .article__content .home-hero-name { margin-top: 16px !important; font-size: 26px; }
+    .home-hero-cn { margin-left: 8px; font-size: 16px; }
+    .home-hero-role { margin-top: 8px; font-size: 13.5px; }
+    .home-hero-links { margin-top: 14px; gap: 6px 16px; font-size: 13.5px; }
+    .profile-text { margin-top: 20px; }
   }
 </style>
 </head>
 
-<div class="homepage-banner">
-  <picture>
-    <!-- Banner is hidden on phones: serve a 1x1 placeholder so they never download it -->
-    <source media="(max-width: 600px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
-    <img src="/assets/images/homepage-research-banner.webp" width="2172" height="543" fetchpriority="high" decoding="async" alt="HKUST Business School and Wharton research banner highlighting Information Systems, AI, Future of Work, and Blockchain" />
-  </picture>
-</div>
-
-<div class="container">
-  <div class="profile-image">
-    <!-- Hidden entrance to the photo gallery: the camera badge appears on hover -->
-    <a class="profile-photo-link" href="/gallery.html" title="More photos" aria-label="View photo gallery">
-      <img src="./images/profile3.png" alt="Profile Image" loading="lazy" />
-      <span class="photo-gallery-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
-    </a>
-    <div class="profile-sidebar">
-      <div class="sidebar-name">Bruce (Siyuan) Jin <span class="chinese-name">(金思远)</span></div>
-      <!-- 2026-11-23 (Bruce): sidebar trimmed to email and outside profiles. The HKUST and Wharton rows repeated the bio,
-           and CV, Research, Awards and Service repeated the top bar. -->
-      <div class="contact-email">
-        <span class="label">Email</span>
+<!-- 2026-12-03 (Bruce): "1 with A". One slate band replaces the banner and the photo sidebar. The photo frame
+     opens the gallery (it was the hidden entrance before); photos are 3:4 crops (3:2 "-wide" crops on phones) in assets/images/home without metadata. -->
+<section class="home-hero" aria-label="Profile">
+  <div class="home-hero-inner">
+    <div class="home-hero-text">
+      <h1 class="home-hero-name">Bruce (Siyuan) Jin<span class="home-hero-cn">金思远</span></h1>
+      <p class="home-hero-role">PhD Candidate in Information Systems, HKUST<br />Visiting Scholar, The Wharton School</p>
+      <p class="home-hero-links">
         <a href="mailto:siyuan.jin@connect.ust.hk">siyuan.jin@connect.ust.hk</a>
-      </div>
-      <div class="link-row">
         <a href="https://scholar.google.com/citations?user=uki4jU4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
         <a href="https://www.linkedin.com/in/si-yuan-bruce-jin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/siyuan-bruce" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
+      </p>
     </div>
+    <figure class="home-hero-frame">
+      <a class="home-hero-photos" href="/gallery.html" title="More photos" aria-label="View photo gallery">
+        <picture><source media="(max-width: 600px)" srcset="/assets/images/home/sf-talk-wide.webp" width="960" height="640" /><img class="on" src="/assets/images/home/sf-talk.webp" width="504" height="672" alt="Bruce (Siyuan) Jin presenting at the Wharton AI Conference in San Francisco" fetchpriority="high" decoding="async" data-cap="Wharton AI Conference, San Francisco, 2026" /></picture>
+        <picture><source media="(max-width: 600px)" srcset="/assets/images/home/icis-2024-wide.webp" width="960" height="640" /><img src="/assets/images/home/icis-2024.webp" width="504" height="672" alt="At ICIS 2024 in Bangkok" decoding="async" data-cap="ICIS 2024, Bangkok" /></picture>
+      </a>
+      <div class="home-hero-bar"><i></i></div>
+      <figcaption class="home-hero-meta"><span class="home-hero-cap"></span><span class="home-hero-count">01 / 02</span></figcaption>
+    </figure>
   </div>
-  <div class="profile-text">
+</section>
+<script>
+  (function () {
+    var frame = document.querySelector('.home-hero-frame');
+    if (!frame) return;
+    var imgs = frame.querySelectorAll('.home-hero-photos img');
+    var cap = frame.querySelector('.home-hero-cap');
+    var count = frame.querySelector('.home-hero-count');
+    var bar = frame.querySelector('.home-hero-bar i');
+    var n = imgs.length, k = 0;
+    if (n === 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function show(j) {
+      for (var m = 0; m !== n; m++) imgs[m].classList.toggle('on', m === j);
+      cap.textContent = imgs[j].getAttribute('data-cap') || '';
+      count.textContent = '0' + (j + 1) + ' / 0' + n;
+      bar.classList.remove('run');
+      void bar.offsetWidth;
+      bar.classList.add('run');
+    }
+    show(0);
+    setInterval(function () { k = (k + 1) % n; show(k); }, 5000);
+  })();
+</script>
+
+<div class="profile-text">
     <!-- 2026-11-15 (Bruce): "make this part more concise". -->
     <p>
       <strong>Bruce (Siyuan) Jin (金思远)</strong> is a PhD candidate in Information Systems at HKUST Business School, advised by <a href="https://isom.hkust.edu.hk/faculty-and-staff/directory/kytam">Kar Yan Tam</a>, and a visiting scholar at the Wharton School with <a href="https://oid.wharton.upenn.edu/profile/wulynn/">Lynn Wu</a> through December 2026. <strong>He is on the 2026&ndash;2027 job market.</strong>
@@ -925,7 +757,6 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
       He has contributed to HKMA white papers on central bank digital currencies and quantum computing, and his <a href="/policy.html">policy work</a> has been covered by more than 70 news outlets. Before HKUST, he spent two years as a blockchain engineer at the <a href="https://www.ventures.hsbc.com/en/about-us">HSBC Laboratory</a>.
     </p>
     <!-- 2026-11-21 (Bruce): reviewing and the IS Reading Group left the bio (Service page; Best Reviewer Award under Research > Awards). The policy paragraph is two sentences; outlet names and the 2021 Global CBDC Challenge finals sit on the Policy page. -->
-  </div>
 </div>
 
 <!-- 2026-11-21 (Bruce): "no need to show research streams we already introduced in the text". The streams live on the Research page. -->
