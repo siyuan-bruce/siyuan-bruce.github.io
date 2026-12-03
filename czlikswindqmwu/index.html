@@ -10,7 +10,7 @@ sitemap: false
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
 <meta name="referrer" content="no-referrer" />
 <!-- script-src holds the hash of the one inline script; after editing the script, run publish_diary.py --rehash -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-31cgdSvmQRtai9no9Rl34Qqh5KbkK6kLq9orgdk8U94='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com; img-src 'self' data:; form-action 'none'; base-uri 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pXOCPnWy6G1h0Jrrq7qUvPEgBDQYbGNA9lsv/cUWtyc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com; img-src 'self' data:; form-action 'none'; base-uri 'none'" />
 <title>Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -88,8 +88,6 @@ sitemap: false
     <input class="hide" type="text" name="username" value="diary" autocomplete="username" tabindex="-1" aria-hidden="true" />
     <label class="hide" for="pw">Passphrase</label>
     <input class="field" id="pw" type="password" name="password" autocomplete="current-password" placeholder="Passphrase" required autofocus />
-    <label class="hide" for="pw2">Repeat passphrase</label>
-    <input class="field" id="pw2" type="password" autocomplete="new-password" placeholder="Repeat passphrase" hidden />
     <button class="btn primary" id="go" type="submit">Open</button>
     <p class="msg" id="msg" role="status"></p>
   </form>
@@ -154,7 +152,7 @@ sitemap: false
 
   var pass = '', base = null, data = null, localKey = null;
   var liveIv = '', known = {}, ops = [], outText = '', outData = null, sentIv = '', checking = false, watchTimer = 0;
-  var creating = false, editing = null, dirty = false, busy = false, draftTimer = 0, idleTimer = 0;
+  var editing = null, dirty = false, busy = false, draftTimer = 0, idleTimer = 0;
 
   /* ---------- helpers ---------- */
   function fromB64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
@@ -393,25 +391,20 @@ sitemap: false
   $('lock').addEventListener('submit', async function (ev) {
     ev.preventDefault();
     var p = $('pw').value;
-    if (creating && p.length < 12) { msg('Use at least 12 characters; four random words work well.'); return; }
-    if (creating && p !== $('pw2').value) { msg('The two passphrases differ.'); return; }
     $('go').disabled = true; msg('Opening…');
     try {
-      var file = creating ? null : await readAny();
-      if (!file && !creating) {
-        creating = true; $('pw2').hidden = false; $('go').textContent = 'Create';
-        msg('Nothing is saved here yet. Choose a passphrase and repeat it.'); $('pw2').focus();
-      } else {
-        var saved = {};
-        if (file) { try { saved = await decryptFile(file, p); } catch (e) { throw new Error('That passphrase did not work.'); } liveIv = file.iv; }
-        base = norm(saved); known[liveIv] = base.rev;
-        pass = p; $('pw').value = ''; $('pw2').value = '';
-        await initLocal(); await loadPending(); view();
-        if (ops.length) await prepare();
-        await persist();
-        $('lock').hidden = true; $('view').hidden = false; msg('');
-        render(); showPaste(); idle(); await offerDraft();
-      }
+      var file = await readAny(), saved = {};
+      if (file) { try { saved = await decryptFile(file, p); } catch (e) { throw new Error('That passphrase did not work.'); } liveIv = file.iv; }
+      else if (p.length < 12) throw new Error('Nothing is saved yet. Use a passphrase of at least 12 characters.');
+      base = norm(saved); known[liveIv] = base.rev;
+      pass = p; $('pw').value = '';
+      await initLocal(); await loadPending(); view();
+      if (ops.length) await prepare();
+      await persist();
+      $('lock').hidden = true; $('view').hidden = false; msg('');
+      render(); showPaste(); idle();
+      if (!file) note('Nothing is saved yet. Your first save locks the diary with this passphrase.');
+      await offerDraft();
     } catch (err) { msg(err.message); $('pw').select(); }
     $('go').disabled = false;
   });
