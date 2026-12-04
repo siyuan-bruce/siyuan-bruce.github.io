@@ -680,9 +680,10 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
   .home-hero-cn { display: block; margin: 14px 0 0 2px; font-family: 'Roboto Serif', Georgia, serif; font-size: 16px; font-weight: 400; line-height: 1.3; letter-spacing: 0.4em; color: rgba(238, 241, 245, 0.6); }
   .home-hero-rule { width: 40px; height: 1px; margin: 28px 0 22px; background: rgba(238, 241, 245, 0.38); }
   .home-hero-role { margin: 0; font-size: 15.5px; line-height: 1.7; color: rgba(238, 241, 245, 0.8); }
-  .home-hero-links { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 24px 0 0; }
-  .home-hero-links a { padding-bottom: 2px; border-bottom: 1px solid transparent; font-size: 11.5px; font-weight: 500 !important; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: #fff !important; transition: border-color 0.2s; }
-  .home-hero-links a:hover { text-decoration: none; border-bottom-color: rgba(255, 255, 255, 0.6); }
+  /* 2026-12-04 (Bruce): like xinlanemilyhu.com, the hero carries no Scholar or LinkedIn links; they close the bio instead */
+  .article__content .profile-links { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 28px 0 0; }
+  .article__content .profile-links a { padding-bottom: 2px; border-bottom: 1px solid transparent; font-size: 11.5px; font-weight: 500 !important; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: #0b1d3a !important; transition: border-color 0.2s; }
+  .article__content .profile-links a:hover { text-decoration: none; border-bottom-color: rgba(11, 29, 58, 0.5); }
   .home-hero-cap { position: absolute; right: max(16px, calc(50vw - 390px)); bottom: 18px; z-index: 1; margin: 0; font-size: 12px; font-style: italic; letter-spacing: 0.02em; color: rgba(238, 241, 245, 0.62); pointer-events: none; }
   .profile-text { margin-top: 40px; }
   @media (prefers-reduced-motion: reduce) {
@@ -697,8 +698,8 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
     .home-hero-cn { margin-top: 10px; font-size: 14px; }
     .home-hero-rule { margin: 20px 0 16px; }
     .home-hero-role { font-size: 13.5px; }
-    .home-hero-links { margin-top: 18px; gap: 8px 14px; }
-    .home-hero-links a { font-size: 11px; letter-spacing: 0.08em; }
+    .article__content .profile-links { gap: 8px 14px; }
+    .article__content .profile-links a { font-size: 11px; letter-spacing: 0.08em; }
     .home-hero-cap { display: none; }
     .profile-text { margin-top: 24px; }
   }
@@ -719,12 +720,6 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
       <h1 class="home-hero-name">Bruce (Siyuan) Jin<span class="home-hero-cn">金思远</span></h1>
       <div class="home-hero-rule" aria-hidden="true"></div>
       <p class="home-hero-role">PhD Candidate in Information Systems, HKUST<br />Visiting Scholar, The Wharton School</p>
-      <p class="home-hero-links">
-        <a href="mailto:siyuan.jin@connect.ust.hk" title="siyuan.jin@connect.ust.hk">Email</a>
-        <a href="https://scholar.google.com/citations?user=uki4jU4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-        <a href="https://www.linkedin.com/in/si-yuan-bruce-jin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/siyuan-bruce" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </p>
     </div>
   </div>
 </section>
@@ -754,6 +749,12 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
     </p>
     <p>
       He has contributed to HKMA white papers on central bank digital currencies and quantum computing, and his <a href="/policy.html">policy work</a> has been covered by more than 70 news outlets. Before HKUST, he spent two years as a blockchain engineer at the <a href="https://www.ventures.hsbc.com/en/about-us">HSBC Laboratory</a>.
+    </p>
+    <p class="profile-links">
+      <a href="mailto:siyuan.jin@connect.ust.hk" title="siyuan.jin@connect.ust.hk">Email</a>
+      <a href="https://scholar.google.com/citations?user=uki4jU4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/si-yuan-bruce-jin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/siyuan-bruce" target="_blank" rel="noopener noreferrer">GitHub</a>
     </p>
     <!-- 2026-11-21 (Bruce): reviewing and the IS Reading Group left the bio (Service page; Best Reviewer Award under Research > Awards). The policy paragraph is two sentences; outlet names and the 2021 Global CBDC Challenge finals sit on the Policy page. -->
 </div>
