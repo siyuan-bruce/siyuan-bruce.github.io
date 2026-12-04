@@ -681,6 +681,8 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
   .home-hero-rule { width: 40px; height: 1px; margin: 28px 0 22px; background: rgba(238, 241, 245, 0.38); }
   .home-hero-role { margin: 0; font-size: 15.5px; line-height: 1.7; color: rgba(238, 241, 245, 0.8); }
   /* 2026-12-04 (Bruce): like xinlanemilyhu.com, no Scholar or LinkedIn links in the hero; a row after the bio "duplicated with the bottom ones", so they live only in the footer */
+  /* 2026-12-04 (Bruce): "should we add pronounciation of my chinese name", then "go ahead": one small gray note under the bio */
+  .article__content .profile-note { margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: #545b66; }
   .home-hero-cap { position: absolute; right: max(16px, calc(50vw - 390px)); bottom: 18px; z-index: 1; margin: 0; font-size: 12px; font-style: italic; letter-spacing: 0.02em; color: rgba(238, 241, 245, 0.62); pointer-events: none; }
   .profile-text { margin-top: 40px; }
   @media (prefers-reduced-motion: reduce) {
@@ -749,6 +751,7 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
     <p>
       He has contributed to HKMA white papers on central bank digital currencies and quantum computing, and his <a href="/policy.html">policy work</a> has been covered by more than 70 news outlets. Before HKUST, he spent two years as a blockchain engineer at the <a href="https://www.ventures.hsbc.com/en/about-us">HSBC Laboratory</a>.
     </p>
+    <p class="profile-note">Siyuan (思远, Sīyuǎn) is pronounced <em>suh-ywen</em>; he goes by Bruce.</p>
     <!-- 2026-11-21 (Bruce): reviewing and the IS Reading Group left the bio (Service page; Best Reviewer Award under Research > Awards). The policy paragraph is two sentences; outlet names and the 2021 Global CBDC Challenge finals sit on the Policy page. -->
 </div>
 
