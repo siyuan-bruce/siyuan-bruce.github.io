@@ -26,6 +26,8 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
 ---
 
 <head>
+<!-- 2026-12-04 (Bruce): the hero name in a large serif with true small capitals, learned from xinlanemilyhu.com; homepage only -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600&display=swap" rel="stylesheet">
 <style>
   /* Base styles */
   body {
@@ -654,94 +656,91 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
     .talk-date { flex-basis: 96px; }
     .talks-grid { margin-left: 10px; margin-right: 10px; }
   }
-  /* 2026-12-03 (Bruce): "1 with A". The banner and the photo sidebar became one slate band across the page:
-     name, roles and links on the left, and on the right a 3:4 photo frame that changes every 5 seconds and
-     opens the gallery. Site serif, left-aligned text, a caption with a counter and a progress line. */
+  /* 2026-12-04 (Bruce): "maybe the photo should be larger", "deep color", "the photo should go smoothly to change to the
+     color of the background", "assume you are top top top designers". One deep navy band. The photo fills the right of the
+     band at full height and dissolves into the navy on its left and bottom edges; the name, roles and links sit in the
+     780px column, so their left edge lines up with the bio below. Type contrast learned from xinlanemilyhu.com: one large
+     name in a serif with true small capitals, a short hairline, the roles in the body serif, the links in small spaced
+     capitals. No counter or progress line; a quiet caption sits at the column's right edge. */
   html, body { overflow-x: clip; }
-  .home-hero { width: 100vw; margin-left: calc(50% - 50vw); background: #15263f; color: #eef1f5; }
-  .home-hero-inner { display: grid; grid-template-columns: 1fr 252px; gap: 44px; align-items: center; max-width: 812px; margin: 0 auto; padding: 40px 16px 36px; box-sizing: border-box; }
-  .home-hero a { color: #c3d2ea !important; font-weight: 400 !important; text-decoration: none; border-bottom: 1px solid rgba(195, 210, 234, 0.35); }
-  .home-hero a:hover { color: #c3d2ea; text-decoration: none; border-bottom-color: #c3d2ea; }
-  .article__content .home-hero-name { margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 34px; font-weight: 600; line-height: 1.15; letter-spacing: -0.005em; color: #fff; }
-  .home-hero-cn { margin-left: 8px; font-size: 20px; font-weight: 400; letter-spacing: 0.06em; color: rgba(238, 241, 245, 0.72); }
-  .home-hero-role { margin: 12px 0 0; font-size: 15.5px; line-height: 1.6; color: rgba(238, 241, 245, 0.72); }
-  .home-hero-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 20px 0 0; font-size: 14px; }
-  .home-hero-frame { margin: 0; }
-  .home-hero a.home-hero-photos { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #0e1b2e; border: 0; }
-  .home-hero-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.1s ease; }
+  .home-hero { --hero-bg: #0b1d3a; position: relative; width: 100vw; margin-left: calc(50% - 50vw); background: var(--hero-bg); color: #eef1f5; overflow: hidden; }
+  .home-hero a.home-hero-photos { position: absolute; top: 0; right: 0; bottom: 0; width: min(62vw, 1100px); display: block; border: 0 !important; }
+  .home-hero-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; filter: saturate(0.9); }
   .home-hero-photos img.on { opacity: 1; }
-  .home-hero-bar { height: 2px; margin-top: 8px; background: rgba(255, 255, 255, 0.14); }
-  .home-hero-bar i { display: block; width: 0; height: 100%; background: rgba(255, 255, 255, 0.7); }
-  .home-hero-bar i.run { width: 100%; transition: width 5s linear; }
-  .home-hero-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 9px; font-size: 12.5px; line-height: 1.45; color: rgba(238, 241, 245, 0.72); }
-  .home-hero-cap { min-height: 2.9em; }
-  .home-hero-count { white-space: nowrap; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
-  .profile-text { margin-top: 32px; }
+  .home-hero-photos::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    /* eased stops, so the photo dissolves without a visible edge; a light navy wash calms the bright screens */
+    background:
+      linear-gradient(90deg, var(--hero-bg) 0%, rgba(11, 29, 58, 0.97) 8%, rgba(11, 29, 58, 0.9) 16%, rgba(11, 29, 58, 0.76) 24%, rgba(11, 29, 58, 0.56) 32%, rgba(11, 29, 58, 0.34) 40%, rgba(11, 29, 58, 0.15) 48%, rgba(11, 29, 58, 0.04) 56%, rgba(11, 29, 58, 0) 62%),
+      linear-gradient(0deg, var(--hero-bg) 0%, rgba(11, 29, 58, 0.6) 10%, rgba(11, 29, 58, 0.2) 20%, rgba(11, 29, 58, 0) 30%),
+      linear-gradient(180deg, rgba(11, 29, 58, 0.4) 0%, rgba(11, 29, 58, 0) 20%),
+      rgba(11, 29, 58, 0.14); }
+  .home-hero-inner { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; max-width: 812px; min-height: clamp(440px, 40vw, 580px); margin: 0 auto; padding: 56px 16px; box-sizing: border-box; pointer-events: none; }
+  .home-hero-text { max-width: 520px; pointer-events: auto; }
+  .article__content .home-hero-name { margin: 0 !important; padding: 0 !important; border: 0 !important; font-family: 'Cormorant SC', 'Roboto Serif', Georgia, serif; font-size: clamp(40px, 5vw, 62px); font-weight: 600; line-height: 1; letter-spacing: 0.02em; color: #fff; }
+  .home-hero-cn { display: block; margin: 14px 0 0 2px; font-family: 'Roboto Serif', Georgia, serif; font-size: 16px; font-weight: 400; line-height: 1.3; letter-spacing: 0.4em; color: rgba(238, 241, 245, 0.6); }
+  .home-hero-rule { width: 40px; height: 1px; margin: 28px 0 22px; background: rgba(238, 241, 245, 0.38); }
+  .home-hero-role { margin: 0; font-size: 15.5px; line-height: 1.7; color: rgba(238, 241, 245, 0.8); }
+  .home-hero-links { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 24px 0 0; }
+  .home-hero-links a { padding-bottom: 2px; border-bottom: 1px solid transparent; font-size: 11.5px; font-weight: 500 !important; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: #fff !important; transition: border-color 0.2s; }
+  .home-hero-links a:hover { text-decoration: none; border-bottom-color: rgba(255, 255, 255, 0.6); }
+  .home-hero-cap { position: absolute; right: max(16px, calc(50vw - 390px)); bottom: 18px; z-index: 1; margin: 0; font-size: 12px; font-style: italic; letter-spacing: 0.02em; color: rgba(238, 241, 245, 0.62); pointer-events: none; }
+  .profile-text { margin-top: 40px; }
   @media (prefers-reduced-motion: reduce) {
     .home-hero-photos img { transition: none; }
-    .home-hero-bar { display: none; }
   }
-  /* Phones: the photo runs the full width of the band in a 3:2 crop, above the name
-     (Bruce, 2026-12-03: "the photo should be larger") */
+  /* Phones: the photo runs the full width at the top of the band and dissolves downward into the navy; the text follows */
   @media (max-width: 600px) {
-    .home-hero-inner { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 16px 16px 24px; }
-    .home-hero-frame { order: -1; }
-    .home-hero a.home-hero-photos { aspect-ratio: 3 / 2; }
-    .home-hero-cap { min-height: 0; }
-    .home-hero-meta { margin-top: 7px; font-size: 12px; }
-    .article__content .home-hero-name { margin-top: 16px !important; font-size: 26px; }
-    .home-hero-cn { margin-left: 8px; font-size: 16px; }
-    .home-hero-role { margin-top: 8px; font-size: 13.5px; }
-    .home-hero-links { margin-top: 14px; gap: 6px 16px; font-size: 13.5px; }
-    .profile-text { margin-top: 20px; }
+    .home-hero a.home-hero-photos { position: relative; width: 100%; aspect-ratio: 3 / 2; }
+    .home-hero-photos::after { background: linear-gradient(0deg, var(--hero-bg) 0%, rgba(11, 29, 58, 0.75) 12%, rgba(11, 29, 58, 0.3) 28%, rgba(11, 29, 58, 0) 46%), rgba(11, 29, 58, 0.1); }
+    .home-hero-inner { min-height: 0; margin-top: -28px; padding: 0 16px 32px; }
+    .article__content .home-hero-name { font-size: min(38px, 9.9vw); }
+    .home-hero-cn { margin-top: 10px; font-size: 14px; }
+    .home-hero-rule { margin: 20px 0 16px; }
+    .home-hero-role { font-size: 13.5px; }
+    .home-hero-links { margin-top: 18px; gap: 8px 14px; }
+    .home-hero-links a { font-size: 11px; letter-spacing: 0.08em; }
+    .home-hero-cap { display: none; }
+    .profile-text { margin-top: 24px; }
   }
 </style>
 </head>
 
-<!-- 2026-12-03 (Bruce): "1 with A". One slate band replaces the banner and the photo sidebar. The photo frame
-     opens the gallery (it was the hidden entrance before); photos are 3:4 crops (3:2 "-wide" crops on phones) in assets/images/home without metadata. -->
+<!-- 2026-12-04 (Bruce): one deep navy band. The photo fills the right of the band, fades into the navy and still opens
+     the gallery. Desktop photos are large crops (hero-*.webp, the ICIS crop puts the subject right of centre); phones use
+     the 3:2 "-wide" crops. All in assets/images/home without metadata. -->
 <section class="home-hero" aria-label="Profile">
+  <a class="home-hero-photos" href="/gallery.html" title="More photos" aria-label="View photo gallery">
+    <picture><source media="(max-width: 600px)" srcset="/assets/images/home/sf-talk-wide.webp" width="960" height="640" /><img class="on" src="/assets/images/home/hero-sf.webp" width="1600" height="1066" alt="Bruce (Siyuan) Jin presenting at the Wharton AI Conference in San Francisco" fetchpriority="high" decoding="async" data-cap="Wharton AI Conference, San Francisco, 2026" /></picture>
+    <picture><source media="(max-width: 600px)" srcset="/assets/images/home/icis-2024-wide.webp" width="960" height="640" /><img src="/assets/images/home/hero-icis.webp" width="827" height="534" alt="At ICIS 2024 in Bangkok" decoding="async" data-cap="ICIS 2024, Bangkok" /></picture>
+  </a>
+  <p class="home-hero-cap" aria-hidden="true">Wharton AI Conference, San Francisco, 2026</p>
   <div class="home-hero-inner">
     <div class="home-hero-text">
       <h1 class="home-hero-name">Bruce (Siyuan) Jin<span class="home-hero-cn">金思远</span></h1>
+      <div class="home-hero-rule" aria-hidden="true"></div>
       <p class="home-hero-role">PhD Candidate in Information Systems, HKUST<br />Visiting Scholar, The Wharton School</p>
       <p class="home-hero-links">
-        <a href="mailto:siyuan.jin@connect.ust.hk">siyuan.jin@connect.ust.hk</a>
+        <a href="mailto:siyuan.jin@connect.ust.hk" title="siyuan.jin@connect.ust.hk">Email</a>
         <a href="https://scholar.google.com/citations?user=uki4jU4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
         <a href="https://www.linkedin.com/in/si-yuan-bruce-jin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/siyuan-bruce" target="_blank" rel="noopener noreferrer">GitHub</a>
       </p>
     </div>
-    <figure class="home-hero-frame">
-      <a class="home-hero-photos" href="/gallery.html" title="More photos" aria-label="View photo gallery">
-        <picture><source media="(max-width: 600px)" srcset="/assets/images/home/sf-talk-wide.webp" width="960" height="640" /><img class="on" src="/assets/images/home/sf-talk.webp" width="504" height="672" alt="Bruce (Siyuan) Jin presenting at the Wharton AI Conference in San Francisco" fetchpriority="high" decoding="async" data-cap="Wharton AI Conference, San Francisco, 2026" /></picture>
-        <picture><source media="(max-width: 600px)" srcset="/assets/images/home/icis-2024-wide.webp" width="960" height="640" /><img src="/assets/images/home/icis-2024.webp" width="504" height="672" alt="At ICIS 2024 in Bangkok" decoding="async" data-cap="ICIS 2024, Bangkok" /></picture>
-      </a>
-      <div class="home-hero-bar"><i></i></div>
-      <figcaption class="home-hero-meta"><span class="home-hero-cap"></span><span class="home-hero-count">01 / 02</span></figcaption>
-    </figure>
   </div>
 </section>
 <script>
   (function () {
-    var frame = document.querySelector('.home-hero-frame');
-    if (!frame) return;
-    var imgs = frame.querySelectorAll('.home-hero-photos img');
-    var cap = frame.querySelector('.home-hero-cap');
-    var count = frame.querySelector('.home-hero-count');
-    var bar = frame.querySelector('.home-hero-bar i');
+    var hero = document.querySelector('.home-hero');
+    if (!hero) return;
+    var imgs = hero.querySelectorAll('.home-hero-photos img');
+    var cap = hero.querySelector('.home-hero-cap');
     var n = imgs.length, k = 0;
     if (n === 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    function show(j) {
-      for (var m = 0; m !== n; m++) imgs[m].classList.toggle('on', m === j);
-      cap.textContent = imgs[j].getAttribute('data-cap') || '';
-      count.textContent = '0' + (j + 1) + ' / 0' + n;
-      bar.classList.remove('run');
-      void bar.offsetWidth;
-      bar.classList.add('run');
-    }
-    show(0);
-    setInterval(function () { k = (k + 1) % n; show(k); }, 5000);
+    setInterval(function () {
+      k = (k + 1) % n;
+      for (var m = 0; m !== n; m++) imgs[m].classList.toggle('on', m === k);
+      cap.textContent = imgs[k].getAttribute('data-cap') || '';
+    }, 6000);
   })();
 </script>
 
