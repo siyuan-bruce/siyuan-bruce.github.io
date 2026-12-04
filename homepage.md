@@ -707,11 +707,13 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
 </head>
 
 <!-- 2026-12-04 (Bruce): one deep navy band. The photo fills the right of the band, fades into the navy and still opens
-     the gallery. Desktop photos are large crops (hero-*.webp, the ICIS crop puts the subject right of centre); phones use
+     the gallery. Desktop photos are large crops (hero-*.webp; the ICIS and Monterey crops put the subject right of centre; Monterey
+     added 2026-12-04, Bruce: "add the photo from San Francsico trip", "this one"); phones use
      the 3:2 "-wide" crops. All in assets/images/home without metadata. -->
 <section class="home-hero" aria-label="Profile">
   <a class="home-hero-photos" href="/gallery.html" title="More photos" aria-label="View photo gallery">
     <picture><source media="(max-width: 600px)" srcset="/assets/images/home/sf-talk-wide.webp" width="960" height="640" /><img class="on" src="/assets/images/home/hero-sf.webp" width="1600" height="1066" alt="Bruce (Siyuan) Jin presenting at the Wharton AI Conference in San Francisco" fetchpriority="high" decoding="async" data-cap="Wharton AI Conference, San Francisco, 2026" /></picture>
+    <picture><source media="(max-width: 600px)" srcset="/assets/images/home/monterey-wide.webp" width="960" height="640" /><img src="/assets/images/home/hero-monterey.webp" width="1400" height="933" alt="Bruce (Siyuan) Jin on the Monterey coast, California" decoding="async" data-cap="Monterey coast, California, 2026" /></picture>
     <picture><source media="(max-width: 600px)" srcset="/assets/images/home/icis-2024-wide.webp" width="960" height="640" /><img src="/assets/images/home/hero-icis.webp" width="827" height="534" alt="At ICIS 2024 in Bangkok" decoding="async" data-cap="ICIS 2024, Bangkok" /></picture>
   </a>
   <p class="home-hero-cap" aria-hidden="true">Wharton AI Conference, San Francisco, 2026</p>
