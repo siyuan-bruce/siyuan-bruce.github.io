@@ -58,7 +58,8 @@ permalink: /policy.html
 
 <div class="entry">
   <div class="kicker">HKUST &amp; HKMA &middot; 2026</div>
-  <div class="paper-title">PACT: PQC Accountability and Controlled Transition</div>
+  <!-- 2026-12-04 (Bruce): the CV title drops "PQC Accountability and Controlled Transition."; the page follows -->
+  <div class="paper-title">PACT: A Post-Quantum Cryptography Transition Framework for the Banking Industry</div>
   <div class="authors"><a href="https://www.allenhuang.org/">Allen H. Huang</a>, Terrance Fung, <strong>Siyuan Jin</strong>, Dimitrios Papadopoulos</div>
   <div class="actions"><a href="https://bm.hkust.edu.hk/sites/default/files/html/159b11b4df3bd404a3e510d473d71ce2/PQC%20Accountability%20and%20Controlled%20Transition%20/files/assets/common/downloads/PACT_PQC%20Accountability%20and%20Controlled%20Transition.pdf">Report</a></div>
   <div class="press">
