@@ -109,8 +109,8 @@ key: page-research
 
 <ul>
   <li class="row paper" id="mining-to-meaning">
-    <!-- 2026-11-25 (Bruce): published in JMIS 43(4), 1123-1155, online 24 Nov 2026 -->
-    <span class="key s1">Published</span>
+    <!-- 2026-11-25 (Bruce): published in JMIS 43(4), 1123-1155, online 24 Nov 2026. 2026-12-06 (Bruce): the key reads "JMIS", not "Published" -->
+    <span class="key s1">JMIS</span>
     <div>
       <div class="paper-title">From Mining to Meaning: How Do Blockchain Infrastructure Platforms Respond to Environmental Sustainability Concerns?</div>
       <div class="authors"><strong>Siyuan Jin</strong>, <a href="https://www.allenhuang.org/">Allen H. Huang</a>, Zitong Li, <a href="https://isom.hkust.edu.hk/faculty-and-staff/directory/kytam">Kar Yan Tam</a></div>
