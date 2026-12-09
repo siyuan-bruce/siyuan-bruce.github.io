@@ -105,7 +105,8 @@ key: page-research
 </ul>
 
 <h3 class="sec" id="blockchain-digital-markets">Blockchain Governance and Digital Markets</h3>
-<p class="sec-q">How do blockchain&rsquo;s distinctive features shape value in digital markets?</p>
+<!-- 2026-12-09 (Bruce): "What blockchain's unique features change user behaviors?", worded as a How question like the other sections -->
+<p class="sec-q">How do blockchain&rsquo;s unique features change user behavior?</p>
 
 <ul>
   <li class="row paper" id="mining-to-meaning">
