@@ -183,14 +183,6 @@ key: page-research
       </div>
     </div>
   </li>
-
-  <li class="row paper">
-    <span class="key">Working paper</span>
-    <div>
-      <div class="paper-title">Treasury Trades as De Facto Disclosures in DeFi</div>
-      <div class="authors">Janja Brendel, <a href="https://www.allenhuang.org/">Allen H. Huang</a>, <strong>Siyuan Jin</strong>, Evgeny Lyandres (authors listed alphabetically)</div>
-    </div>
-  </li>
 </ul>
 
 <h3 class="sec" id="human-it-interaction">Human-IT Interaction</h3>
