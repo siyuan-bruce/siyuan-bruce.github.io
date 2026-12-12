@@ -87,21 +87,6 @@ key: page-research
       </div>
     </div>
   </li>
-
-  <li class="row paper" id="scaling-before-gains">
-    <span class="key">Working paper</span>
-    <div>
-      <div class="paper-title">Scaling Before Gains: AI Adoption and Team Expansion</div>
-      <div class="authors">Haochen Jiang, <strong>Siyuan Jin</strong>, Eros Ye, <a href="https://www.cb.cityu.edu.hk/staff/weityue/">Wei Thoo Yue</a></div>
-      <div class="actions">
-        <details><summary>1 talk</summary>
-          <ul class="bullets">
-            <li>CIST 2026, San Francisco</li>
-          </ul>
-        </details>
-      </div>
-    </div>
-  </li>
 </ul>
 
 <h3 class="sec" id="blockchain-digital-markets">Blockchain Governance and Digital Markets</h3>
