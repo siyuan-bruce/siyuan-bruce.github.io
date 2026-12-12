@@ -22,16 +22,6 @@
 # presented as upcoming, so past talks should be moved to the News section.
 
 - month: Dec
-  day: "9–12"
-  year: 2026
-  venue: ICIS Doctoral Consortium
-  title: "Codified Expertise: How Generative AI Changes Temporal Coordination in Distributed Teams"
-  paper: codified-expertise
-  short: Codified Expertise
-  place: Lisbon, Portugal
-  kind: consortium
-
-- month: Dec
   day: "16–18"
   year: 2026
   venue: Workshop on Information Systems and Economics (WISE)
