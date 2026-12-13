@@ -175,7 +175,7 @@ key: page-research
 
 <ul>
   <li class="row paper" id="mobile-widget-adoption">
-    <span class="key">Working paper</span>
+    <span class="key s2">Under review</span>
     <div>
       <div class="paper-title">Ambient Information and Selective Entry: Evidence from Mobile Widget Adoption</div>
       <div class="authors"><strong>Siyuan Jin</strong>, Haiting Lin, Jinglong Zhang, Jinan Lin, Zike Cao, Liangfei Qiu</div>
