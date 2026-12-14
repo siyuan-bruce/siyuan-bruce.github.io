@@ -212,7 +212,8 @@ key: page-research
   </li>
 </ul>
 
-<p class="fine">FT50 and UTD24: the Financial Times top 50 and UT Dallas top 24 journal lists.</p>
+<!-- 2026-12-14 (Bruce): talks are listed under the papers' current titles, as in the CV note -->
+<p class="fine">FT50 and UTD24: the Financial Times top 50 and UT Dallas top 24 journal lists. Talks are listed under each paper&rsquo;s current title; some talks used an earlier title.</p>
 
 <!-- Earlier drafts kept out of the page:
   Human Capital Competition, and the Signaling Value of AI Adoption. Haochen Jiang, Siyuan Jin, Wei Thoo Yue.
