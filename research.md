@@ -32,10 +32,10 @@ key: page-research
 <p class="sec-q">How does AI reshape the organization of human expertise?</p>
 
 <ul>
-  <li class="row paper" id="codified-expertise">
+  <li class="row paper" id="substitution-to-augmentation">
     <span class="key s2">Under review</span>
     <div>
-      <div class="paper-title">Codified Expertise: How Generative AI Changes Temporal Coordination in Distributed Teams <span class="tag jmp">Job market paper</span></div>
+      <div class="paper-title">From Substitution to Augmentation: How Generative AI Changes Temporal Coordination in Distributed Teams <span class="tag jmp">Job market paper</span></div>
       <div class="authors"><strong>Siyuan Jin</strong>, <a href="https://oid.wharton.upenn.edu/profile/wulynn/">Lynn Wu</a>, <a href="https://www.cb.cityu.edu.hk/staff/weityue/">Wei Thoo Yue</a>, <a href="https://isom.hkust.edu.hk/faculty-and-staff/directory/kytam">Kar Yan Tam</a>, Eros Ye</div>
       <div class="actions">
         <!-- 2026-12-15 (Bruce): a short introduction only, no working-paper file -->

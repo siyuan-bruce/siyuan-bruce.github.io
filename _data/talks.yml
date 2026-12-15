@@ -7,9 +7,9 @@
 #   year     year shown under the month
 #   venue    conference or seminar name (bold line)
 #   title    paper title (shown as a tooltip when `paper` is set)
-#   paper    optional anchor of the paper on the Research page, e.g. codified-expertise;
+#   paper    optional anchor of the paper on the Research page, e.g. substitution-to-augmentation;
 #            the row then shows `short` as a link instead of the full title
-#   short    short paper name for that link, e.g. Codified Expertise
+#   short    short paper name for that link, e.g. From Substitution to Augmentation
 #   session  optional session name, shown under the title
 #   place    optional city and country, or "Online"
 #   speaker  optional; set only when someone else presents the paper
@@ -25,8 +25,8 @@
   day: "16–18"
   year: 2026
   venue: Workshop on Information Systems and Economics (WISE)
-  title: "Codified Expertise: How Generative AI Changes Temporal Coordination in Distributed Teams"
-  paper: codified-expertise
-  short: Codified Expertise
+  title: "From Substitution to Augmentation: How Generative AI Changes Temporal Coordination in Distributed Teams"
+  paper: substitution-to-augmentation
+  short: From Substitution to Augmentation
   place: Lisbon, Portugal
   kind: workshop
