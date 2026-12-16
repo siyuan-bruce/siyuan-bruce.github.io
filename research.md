@@ -227,8 +227,9 @@ key: page-research
 
 <h3 class="sec" id="patents">Patents</h3>
 
-<!-- 2026-11-27 (Bruce): the granted U.S. patent opens the section as a row, without the grant date; the six published applications fold below it, newest first, with titles, inventor order and numbers as on the CV.
-     The patent number links to the A1 publication page until Google Patents lists US12810261B2. -->
+<!-- 2026-11-27 (Bruce): the granted U.S. patent opens the section as a row, without the grant date; the published applications fold below it, newest first, with titles, inventor order and numbers as on the CV.
+     The patent number links to the A1 publication page until Google Patents lists US12810261B2.
+     2026-12-16 (Bruce): US 2024/0428112 A1 (Quantum Monte Carlo) omitted here and on the CV. -->
 <ul>
   <li class="row paper" id="patent-sharding">
     <span class="key s1">Granted</span>
@@ -240,10 +241,9 @@ key: page-research
   </li>
 </ul>
 
-<details class="folded"><summary>Published applications (6)</summary>
+<details class="folded"><summary>Published applications (5)</summary>
 <div class="row"><span class="key">2026</span><div><div class="title">Network Analysis Using Optical Quantum Computing</div><div class="authors">Bing Zhu, Yong Xia, Ziyuan Li, <strong>Siyuan Jin</strong></div><div class="venue">U.S. application <a href="https://patents.google.com/patent/US20260004178A1/en">US 2026/0004178 A1</a></div></div></div>
 <div class="row"><span class="key">2025</span><div><div class="title">Hybrid Computer System for Asset Selection Optimization</div><div class="authors"><strong>Siyuan Jin</strong>, Ziyuan Li, Bing Zhu, Yong Xia, Yuhan Huang, Mianmian Zhang</div><div class="venue">International application <a href="https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2025123180">WO 2025/123180 A1</a></div></div></div>
-<div class="row"><span class="key">2024</span><div><div class="title">Systems and Methods for Quantum Monte Carlo Processing</div><div class="authors">Bing Zhu, Ziyuan Li, Yong Xia, Mianmian Zhang, <strong>Siyuan Jin</strong>, <a href="https://isom.hkust.edu.hk/faculty-and-staff/directory/kytam">Kar Yan Tam</a>, Yuhan Huang, Qiming Shao</div><div class="venue">U.S. application <a href="https://patents.google.com/patent/US20240428112A1/en">US 2024/0428112 A1</a></div></div></div>
 <div class="row"><span class="key">2024</span><div><div class="title">Adaptive Diversity-Based Quantum Circuit Architecture Search</div><div class="authors">Bing Zhu, Ziyuan Li, Yong Xia, Qiming Shao, Yuhan Huang, <strong>Siyuan Jin</strong></div><div class="venue">U.S. application <a href="https://patents.google.com/patent/US20240428106A1/en">US 2024/0428106 A1</a></div></div></div>
 <div class="row"><span class="key">2024</span><div><div class="title">Method for Implementing Network Consensus Algorithm</div><div class="authors"><strong>Siyuan Jin</strong>, Yong Xia</div><div class="venue">International application <a href="https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2024007483">WO 2024/007483 A1</a></div></div></div>
 <div class="row"><span class="key">2024</span><div><div class="title">Transaction Security for Multi-Tier Transaction Networks</div><div class="authors"><strong>Siyuan Jin</strong>, Yong Xia</div><div class="venue">International application <a href="https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2024007527">WO 2024/007527 A1</a></div></div></div>
