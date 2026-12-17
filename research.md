@@ -204,7 +204,7 @@ key: page-research
 
 <ul>
   <li class="row paper">
-    <span class="key s1">Accepted</span>
+    <span class="key s1">TMIS</span>
     <div>
       <div class="paper-title">From Hype to Strategy: Using Extensional Representation Encoding to Evaluate Quantum Computing&rsquo;s Business Value</div>
       <div class="authors"><strong>Siyuan Jin</strong>, <a href="https://isom.hkust.edu.hk/faculty-and-staff/directory/kytam">Kar Yan Tam</a>, Yuhan Huang, Qiming Shao, Yong Xia</div>
