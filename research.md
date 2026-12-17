@@ -208,7 +208,7 @@ key: page-research
     <div>
       <div class="paper-title">From Hype to Strategy: Using Extensional Representation Encoding to Evaluate Quantum Computing&rsquo;s Business Value</div>
       <div class="authors"><strong>Siyuan Jin</strong>, <a href="https://isom.hkust.edu.hk/faculty-and-staff/directory/kytam">Kar Yan Tam</a>, Yuhan Huang, Qiming Shao, Yong Xia</div>
-      <div class="venue"><em>ACM Transactions on Management Information Systems</em></div>
+      <div class="venue"><em>ACM Transactions on Management Information Systems</em>, 17(4), Article 16, 1&ndash;19, 2026</div>
       <div class="actions">
         <a href="https://doi.org/10.1145/3838724">Paper</a>
         <a href="https://iems.ust.hk/publications/thought-leadership-briefs/extensional-knowledge-representation-for-quantum-monte-carlo-analysis-a-design-science-approach">HKUST IEMS brief</a>
