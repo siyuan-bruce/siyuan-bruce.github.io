@@ -38,7 +38,9 @@ key: page-research
       <div class="paper-title">From Substitution to Augmentation: How Generative AI Changes Temporal Coordination in Distributed Teams <span class="tag jmp">Job market paper</span></div>
       <div class="authors"><strong>Siyuan Jin</strong>, <a href="https://oid.wharton.upenn.edu/profile/wulynn/">Lynn Wu</a>, <a href="https://www.cb.cityu.edu.hk/staff/weityue/">Wei Thoo Yue</a>, <a href="https://isom.hkust.edu.hk/faculty-and-staff/directory/kytam">Kar Yan Tam</a>, Eros Ye</div>
       <div class="actions">
-        <!-- 2026-12-15 (Bruce): a short introduction only, no working-paper file -->
+        <!-- 2026-12-15 (Bruce): a short introduction only, no working-paper file.
+             2026-12-18 (Bruce): "add the SSRN link"; the paper is posted on SSRN. -->
+        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7839218">Paper</a>
         <details class="abstract"><summary>Abstract</summary>
           <p>We study how an AI coding assistant changes the work of software teams spread across time zones. Using records of 7,074 teams at a global technology firm, we find that adoption raises software releases by 7%. The gains grow with the time-zone gap between junior and senior members but are unrelated to physical distance. Senior developers also make more code submissions, including those who never use the assistant. The findings suggest that AI speeds junior developers&rsquo; access to expertise and frees senior developers&rsquo; time for their own work.</p>
           <p class="kw"><strong>Keywords:</strong> generative AI, temporal coordination, access to expertise, distributed software teams</p>
