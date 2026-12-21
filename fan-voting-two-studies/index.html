@@ -79,24 +79,25 @@ select.list:focus{outline:2px solid var(--accent);outline-offset:2px}
 <script>
 'use strict';
 // ---- Settings (edit here). Numbers come from the field data unless noted. ----
+// v20 (2026-12-21, Bruce): fans buy voting tokens directly, no cards; membership question dropped; the social item asks about
+// community activities; satisfaction is 1-7 like every other rating. Conditions, stakes and counts unchanged from v19.
 // v19 (2026-12-14): 1-7 scales label 4 as a benchmark (Bruce, queue comment). Design unchanged from v18.
 // v18 (2026-12-11): Dongwon Lee's two studies (Experiment Comments LDW.docx), with Bruce's choice on each comment
 // (2026-12-11, "lets just follow his ideas for all for now"). Study 1: stake (4 vs 40 tokens) x outcome (win vs loss),
 // single-use tokens, everyone casts 1 token. Study 2: stake x outcome x rights type (single-use vs reusable), everyone
 // casts half. Every vote is the participant's first vote. 12 cells, between subjects.
 const CONFIG={
-  version:'two-studies-2026-12-14-v19',
+  version:'two-studies-2026-12-21-v20',
   waitSeconds:5,                       // counting wait after the vote (Kim et al. 2019, Exp. 4)
-  money:'$', price:2.99,               // one digital card in the group's app (US App Store price); one card = one voting token
+  money:'$', price:2.99,               // one voting token in the story; in the group's app a digital card costs this much and gives one token
   tokens:{small:4,large:40},           // median pre-vote token balance of small and large first-time voters (4 and 41)
   cast:{1:()=>1,2:t=>t/2},             // fixed rule by study: Study 1 casts 1 token, Study 2 casts half, 2 of 4 or 20 of 40 (Dongwon, comments 17 and 23)
   roundVoters:3600, roundTokens:18000, // median round in the sample: 3,616 voters casting 17,850 tokens
   tally:{winner:54,loser:46},          // share of tokens in the first vote (same for every cell)
-  plannedMax:80,                       // planned tokens for the next vote: list 0-80 (40 held under reusable rights + up to 40 new cards)
-  buyMax:40,                           // new cards before the next vote: list 0-40, each option with its price (Bruce 2026-12-11, comment 30)
+  plannedMax:80,                       // planned tokens for the next vote: list 0-80 (40 held under reusable rights + up to 40 new tokens)
+  buyMax:40,                           // new tokens before the next vote: list 0-40, each option with its price (Bruce 2026-12-11, comment 30)
   typicalCast:5,                       // "A typical fan casts about 5 tokens in a vote." (17,850 tokens / 3,616 voters; replaces the share line, Bruce 2026-12-11, comment 20)
-  askSatisfaction:true,                // satisfaction with the company, 1-10 (Kim et al. 2019, Exp. 4)
-  membership:{price:1.99},             // monthly live-stream membership in the app (from $1.99 in the US; live chat and replays)
+  askSatisfaction:true,                // satisfaction with the company, 1-7 (item from Kim et al. 2019, Exp. 4, who use 1-10)
   pilot:false,                         // true (or ?pilot in the link) randomizes whether the outcomes page or the views page comes first (pilot of 100)
   members:{
     seoyeon:{name:'Seoyeon',video:'media/seoyeon_5s.mp4',photo:'media/seoyeon.jpg'},
@@ -150,7 +151,7 @@ const rightsRule=()=>single()?'<b>A cast token is used up.</b> Tokens you do not
 // v19: every 1-7 scale also labels its midpoint, 4, as a benchmark (Bruce 2026-12-14, queue comment on p. 1)
 const MID={'Not at all|Very closely':'Moderately closely','About the same|Much more':'Somewhat more',
   'Not at all|A great deal':'A moderate amount','Very unlikely|Very likely':'Neither likely nor unlikely',
-  'Strongly disagree|Strongly agree':'Neither agree nor disagree','Not at all disappointed|Very disappointed':'Moderately disappointed'};
+  'Strongly disagree|Strongly agree':'Neither agree nor disagree','Not at all disappointed|Very disappointed':'Moderately disappointed','Not at all satisfied|Very satisfied':'Moderately satisfied'};
 function scale(name,question,lo,hi,max=7){
   const mid=max===7?MID[lo+'|'+hi]:null;
   return `<div class="q">${question}</div><div class="scale${max===10?' s10':''}" data-name="${name}">${Array.from({length:max},(_,i)=>`<button type="button" class="opt" data-v="${i+1}" aria-pressed="false">${i+1}</button>`).join('')}</div><div class="ends${mid?' m3':''}"><span>1 = ${lo}</span>${mid?`<span>4 = ${mid}</span>`:''}<span>${max} = ${hi}</span></div>`;
@@ -188,7 +189,7 @@ const PAGES=[
 
  {id:'members',need:['preferred_member'],html:()=>`
   <h1>Meet two members of tripleS</h1>
-  <p>Imagine you are a fan of tripleS, a K-pop girl group. In the group's app, fans buy digital photo cards for ${money(CONFIG.price)} each. <b>Each card gives 1 voting token.</b> Cards are used only inside the app and cannot be resold.</p>
+  <p>Imagine you are a fan of tripleS, a K-pop girl group. In the group's app, fans buy <b>voting tokens</b> for ${money(CONFIG.price)} each.</p>
   <p>Fans vote on group decisions by casting tokens, and the member who receives more tokens wins. ${rightsRule()}</p>
   <div class="q">Which member do you like more? Tap her button.</div>
   <div class="members">${run.member_order.map(id=>memberTile(id,'clip')).join('')}</div>
@@ -197,9 +198,9 @@ const PAGES=[
  // First vote; fixed casting rule (Study 1: 1 token; Study 2: half of the tokens held), so tokens cast follow the design only (Dongwon, comments 10 and 14)
  {id:'vote',need:[],html:()=>`
   <h1>Fans are voting.</h1>
-  <p>You have bought cards before, but this is the first fan vote you take part in. The vote decides ${CONFIG.topic1}. <b>${nm(chosen())}</b> and <b>${nm(other())}</b> are the candidates. The member who receives more tokens wins.</p>
+  <p>You have bought tokens before, but this is the first fan vote you take part in. The vote decides ${CONFIG.topic1}. <b>${nm(chosen())}</b> and <b>${nm(other())}</b> are the candidates. The member who receives more tokens wins.</p>
   <p class="fine">${crowd()}</p>
-  <div class="box"><div class="big">You hold ${run.tokens} tokens.</div><div class="fine">They come from cards you bought earlier.</div>${tokens(run.tokens)}<div class="share">A typical fan casts about ${CONFIG.typicalCast} tokens in a vote.</div></div>
+  <div class="box"><div class="big">You hold ${run.tokens} tokens.</div><div class="fine">You bought them earlier.</div>${tokens(run.tokens)}<div class="share">A typical fan casts about ${CONFIG.typicalCast} tokens in a vote.</div></div>
   <div class="box"><div class="big">You cast ${cast()} of your ${run.tokens} tokens for ${nm(chosen())}.</div>
    <p style="margin:6px 0 0">The other ${run.tokens-cast()} stay for later votes. ${single()?`${castThe()} ${cast()===1?'is':'are'} used up.`:`${castThe()} also stay in your balance, so you can cast all ${run.tokens} again in later votes.`}</p></div>
   ${nextBtn(`Cast my ${cast()===1?'token':cast()+' tokens'}`)}`},
@@ -233,17 +234,16 @@ const PAGES=[
   ${choice('check_outcome','Who gives the solo performance?',[...run.member_order.map(id=>[id,nm(id)]),['unsure','Not sure']])}
   ${nextBtn()}`},
 
- // Outcomes: tokens planned (primary), new cards (co-primary; in Study 2 compared only within single-use cells), one more card,
- // live-stream membership (secondary; mirrors Table OA16), card exchange (social engagement) (Dongwon, E1-E5)
- {id:'next',need:['tokens_planned','cards_bought','one_more_card','membership','card_exchange'],html:()=>`
+ // Outcomes: tokens planned (primary), new tokens (co-primary; in Study 2 compared only within single-use cells), one more token,
+ // community activities with other fans (social engagement) (Dongwon, E1-E5; items changed by Bruce 2026-12-21)
+ {id:'next',need:['tokens_planned','tokens_bought','one_more_token','community'],html:()=>`
   <h1>Next week, fans vote again.</h1>
   <p>The new vote decides ${CONFIG.topic2}. ${nm(chosen())} and ${nm(other())} are again the candidates.</p>
-  <div class="box"><div class="big">You have ${left()} tokens now.</div>${tokens(run.tokens,run.tokens-left())}<div class="fine">Each card costs ${money(CONFIG.price)} and gives 1 token.</div></div>
-  ${list('tokens_planned',"In next week's vote, how many tokens do you plan to cast?",CONFIG.plannedMax,'Count the tokens you have now and any tokens from new cards.')}
-  ${list('cards_bought',"How many new cards would you buy before next week's vote?",CONFIG.buyMax,'Answer as if you were paying with your own money.',i=>`${i} ${i===1?'card':'cards'} (${money(i*CONFIG.price)})`)}
-  ${scale('one_more_card',"How likely are you to buy one more card before next week's vote?",'Very unlikely','Very likely')}
-  ${scale('membership',`The app also sells a monthly live-stream membership for ${money(CONFIG.membership.price)}, with live chat and replays. How likely are you to buy it next month?`,'Very unlikely','Very likely')}
-  <div class="q">Before the next vote, how likely are you to send or swap cards with other fans?</div><p class="fine">Your tokens stay with you when you send or swap cards.</p>${scale('card_exchange','','Very unlikely','Very likely').replace('<div class="q"></div>','')}
+  <div class="box"><div class="big">You have ${left()} tokens now.</div>${tokens(run.tokens,run.tokens-left())}<div class="fine">Each new token costs ${money(CONFIG.price)}.</div></div>
+  ${list('tokens_planned',"In next week's vote, how many tokens do you plan to cast?",CONFIG.plannedMax,'Count the tokens you have now and any new tokens you would buy.')}
+  ${list('tokens_bought',"How many new tokens would you buy before next week's vote?",CONFIG.buyMax,'Answer as if you were paying with your own money.',i=>`${i} ${i===1?'token':'tokens'} (${money(i*CONFIG.price)})`)}
+  ${scale('one_more_token',"How likely are you to buy one more token before next week's vote?",'Very unlikely','Very likely')}
+  ${scale('community','Before the next vote, how likely are you to join community activities with other fans, such as posting or chatting?','Very unlikely','Very likely')}
   ${lastBtn('next')}`},
 
  // After the outcome: disconfirmation, future efficacy, disappointment, satisfaction (Dongwon, F2)
@@ -252,13 +252,13 @@ const PAGES=[
   <p>How much do you agree with each statement?</p>
   ${scale('disconfirmation','My tokens had less influence than I expected.','Strongly disagree','Strongly agree')}
   ${scale('efficacy',"Casting tokens is an effective way to shape the group's future decisions.",'Strongly disagree','Strongly agree')}
-  ${scale('disappointment','How disappointed are you with the solo-performance result?','Not at all disappointed','Very disappointed')}
-  ${CONFIG.askSatisfaction?scale('satisfaction','How satisfied are you with the company that runs the group\'s app and its votes?','Not at all satisfied','Very satisfied',10):''}
+  ${scale('disappointment','How disappointed are you with the vote result for the member you chose?','Not at all disappointed','Very disappointed')}
+  ${CONFIG.askSatisfaction?scale('satisfaction','How satisfied are you with the company that runs the group\'s app and its votes?','Not at all satisfied','Very satisfied'):''}
   ${lastBtn('views')}`},
 
  {id:'end',need:[],html:()=>`
   <h1>Thank you!</h1>
-  <p>This study asks how the number of tokens a fan holds${run.study===2?', what happens to a token after it is cast,':''} and a win or loss shape fans' plans to vote and buy cards. The story and the result were imaginary. The card price and the number of voters match the group's app. No money was spent.</p>
+  <p>This study asks how the number of tokens a fan holds${run.study===2?', what happens to a token after it is cast,':''} and a win or loss shape fans' plans to vote and buy tokens. The story and the result were imaginary. The price and the number of voters are based on the group's app. No money was spent.</p>
   ${REVIEW?`<button class="next" id="dl">Download test record (JSON)</button><button class="next" id="again" style="background:#555">Start again</button><pre>${JSON.stringify(run,null,1).replace(/</g,'&lt;')}</pre>`:''}`}
 ];
 // Main run: outcomes page, then views page. Pilot (?pilot): the order is drawn per participant and saved in run.order (Dongwon, F3)
@@ -302,7 +302,7 @@ function wire(P){
   app.querySelectorAll('.member[data-member]').forEach(b=>{
     b.onclick=()=>{app.querySelectorAll('.member[data-member]').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.querySelector('[data-pick]').textContent=(x===b?'✓ Chosen: ':'Choose ')+mno(x.dataset.member);});run.responses.preferred_member=b.dataset.member;upd();};
     const v=b.querySelector('video'),id=b.dataset.member;run.clips[id]=run.clips[id]||{played:false,ended:false};
-    v.onplay=()=>run.clips[id].played=true;v.onended=()=>run.clips[id].ended=true;
+    v.onplay=()=>run.clips[id].played=true;v.onended=()=>{run.clips[id].ended=true;v.currentTime=0;const q=v.play();if(q&&q.catch)q.catch(()=>{});};  // record the first full play, then loop
     v.play?.().catch(()=>{});
   });
   if(btn)btn.onclick=()=>{if(!ready(P))return;run.pages.push({page:P.id,done_at:new Date().toISOString()});page++;
