@@ -124,9 +124,9 @@ select.list:focus{outline:2px solid var(--accent);outline-offset:2px}
 // single-use tokens, everyone casts 1 token. Study 2: stake x outcome x rights type (single-use vs reusable), everyone
 // casts half. Every vote is the participant's first vote. 12 cells, between subjects.
 const CONFIG={
-  version:'fan-voting-2026-12-22-v22',
+  version:'fan-voting-2026-12-22-v23',
   waitSeconds:5,                       // counting wait after the vote (Kim et al. 2019, Exp. 4)
-  money:'$', price:2.99,               // one voting token in the story; in the group's app a digital card costs this much and gives one token
+  money:'$', price:3,               // one voting token in the story; in the group's app a digital card costs $2.99 and gives one token; rounded to $3 so that totals are whole dollars
   tokens:{small:4,large:40},           // median pre-vote token balance of small and large first-time voters (4 and 41)
   cast:{2:t=>t/2},                     // fixed rule: everyone casts half, 2 of 4 or 20 of 40 (Dongwon, comments 17 and 23); Study 1 (cast 1) dropped 2026-12-22
   roundVoters:3600, roundTokens:18000, // median round in the sample: 3,616 voters casting 17,850 tokens
@@ -152,7 +152,7 @@ const REVIEW=QS.has('review'),PRINT=QS.has('print'),PILOT=CONFIG.pilot||QS.has('
 const $=s=>document.querySelector(s);
 const app=$('#app');
 function pick(a){const x=crypto.getRandomValues(new Uint32Array(1))[0];return a[x%a.length];}
-const money=n=>CONFIG.money+n.toFixed(2);
+const money=n=>CONFIG.money+(Number.isInteger(n)?n:n.toFixed(2));
 const fmt=n=>n.toLocaleString('en-US');
 let run,page=0;
 
