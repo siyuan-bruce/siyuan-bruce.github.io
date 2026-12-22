@@ -266,6 +266,7 @@ key: page-research
 <div class="row"><span class="key">2024, 2025</span><span class="name strong">ICIS Best Short Paper Nominee <span class="note">two papers</span></span></div>
 
 <p class="label">Grants and fellowships</p>
+<div class="row"><span class="key">2026</span><span class="name">Polymarket Institute and Carnegie Mellon University, Inaugural Fellow <span class="note">USD 10,000</span></span></div>
 <div class="row"><span class="key">2026</span><span class="name">HKUST Global Research Award <span class="note">Wharton visit</span></span></div>
 <div class="row"><span class="key">2025</span><span class="name">NSFC Young Student Basic Research Program <span class="note">PI, RMB 300,000</span></span></div>
 <div class="row"><span class="key">2025</span><span class="name">HKUST Young Scientist PhD Program Award <span class="note">HKD 30,000</span></span></div>
