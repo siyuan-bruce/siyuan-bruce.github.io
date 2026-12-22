@@ -127,7 +127,7 @@ select.list:focus{outline:2px solid var(--accent);outline-offset:2px}
 // single-use tokens, everyone casts 1 token. Study 2: stake x outcome x rights type (single-use vs reusable), everyone
 // casts half. Every vote is the participant's first vote. 12 cells, between subjects.
 const CONFIG={
-  version:'fan-voting-2026-12-23-v24',
+  version:'fan-voting-2026-12-23-v25',
   waitSeconds:5,                       // counting wait after the vote (Kim et al. 2019, Exp. 4)
   money:'$', price:3,               // one voting token in the story; in the group's app a digital card costs $2.99 and gives one token; rounded to $3 so that totals are whole dollars
   tokens:{small:4,large:40},           // median pre-vote token balance of small and large first-time voters (4 and 41)
@@ -139,8 +139,8 @@ const CONFIG={
   askSatisfaction:true,                // satisfaction with the company, 1-7 (item from Kim et al. 2019, Exp. 4, who use 1-10)
   pilot:false,                         // true (or ?pilot in the link) randomizes whether the outcomes page or the views page comes first (pilot of 100)
   members:{
-    seoyeon:{name:'Seoyeon',video:'media/seoyeon_20261223_5s.mp4',photo:'media/seoyeon_20261223.jpg'},
-    yooyeon:{name:'Yooyeon',video:'media/yooyeon_20261223_5s.mp4',photo:'media/yooyeon_20261223.jpg'}
+    seoyeon:{name:'Seoyeon',video:'media/seoyeon_20261223_eyes_5s.mp4',photo:'media/seoyeon_20261223_eyes.jpg'},
+    yooyeon:{name:'Yooyeon',video:'media/yooyeon_20261223_eyes_5s.mp4',photo:'media/yooyeon_20261223_eyes.jpg'}
   },
   topic1:'Who gives the solo performance at the next concert?',
   topic2:'who appears on the cover of the next single'
