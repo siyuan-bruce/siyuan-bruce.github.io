@@ -111,6 +111,9 @@ select.list:focus{outline:2px solid var(--accent);outline-offset:2px}
 <script>
 'use strict';
 // ---- Settings (edit here). Numbers come from the field data unless noted. ----
+// v24 (2026-12-23, a CB PhD student's comments and Bruce's three rewordings): new tokens are asked before tokens to cast, and the
+// second list ends at the tokens the person would then have; the order of two questions on a page is drawn per participant where
+// neither builds on the other (run.first); clearer wording for one more token and for less influence than expected.
 // v22 (2026-12-22, co-author's WhatsApp comments): less text, one idea per page, standard survey look (radio circles, labels above
 // the scale, vertical lists). The page before the result is split in three. Questions, answer codes and conditions unchanged from v21.
 // v21 (2026-12-22, Bruce: "2", choosing to drop Study 1): one study, the former Study 2. Stake (4 vs 40 tokens) x outcome
@@ -124,25 +127,28 @@ select.list:focus{outline:2px solid var(--accent);outline-offset:2px}
 // single-use tokens, everyone casts 1 token. Study 2: stake x outcome x rights type (single-use vs reusable), everyone
 // casts half. Every vote is the participant's first vote. 12 cells, between subjects.
 const CONFIG={
-  version:'fan-voting-2026-12-22-v23',
+  version:'fan-voting-2026-12-23-v24',
   waitSeconds:5,                       // counting wait after the vote (Kim et al. 2019, Exp. 4)
   money:'$', price:3,               // one voting token in the story; in the group's app a digital card costs $2.99 and gives one token; rounded to $3 so that totals are whole dollars
   tokens:{small:4,large:40},           // median pre-vote token balance of small and large first-time voters (4 and 41)
   cast:{2:t=>t/2},                     // fixed rule: everyone casts half, 2 of 4 or 20 of 40 (Dongwon, comments 17 and 23); Study 1 (cast 1) dropped 2026-12-22
   roundVoters:3600, roundTokens:18000, // median round in the sample: 3,616 voters casting 17,850 tokens
   tally:{winner:54,loser:46},          // share of tokens in the first vote (same for every cell)
-  plannedMax:80,                       // planned tokens for the next vote: list 0-80 (40 held under reusable rights + up to 40 new tokens)
   buyMax:40,                           // new tokens before the next vote: list 0-40, each option with its price (Bruce 2026-12-11, comment 30)
   typicalCast:5,                       // "A typical fan casts about 5 tokens in a vote." (17,850 tokens / 3,616 voters; replaces the share line, Bruce 2026-12-11, comment 20)
   askSatisfaction:true,                // satisfaction with the company, 1-7 (item from Kim et al. 2019, Exp. 4, who use 1-10)
   pilot:false,                         // true (or ?pilot in the link) randomizes whether the outcomes page or the views page comes first (pilot of 100)
   members:{
-    seoyeon:{name:'Seoyeon',video:'media/seoyeon_5s.mp4',photo:'media/seoyeon.jpg'},
-    yooyeon:{name:'Yooyeon',video:'media/yooyeon_5s.mp4',photo:'media/yooyeon.jpg'}
+    seoyeon:{name:'Seoyeon',video:'media/seoyeon_20261223_5s.mp4',photo:'media/seoyeon_20261223.jpg'},
+    yooyeon:{name:'Yooyeon',video:'media/yooyeon_20261223_5s.mp4',photo:'media/yooyeon_20261223.jpg'}
   },
   topic1:'Who gives the solo performance at the next concert?',
   topic2:'who appears on the cover of the next single'
 };
+// Pairs in random order; run.first names the one shown first. Kept in a fixed order: the influence pair (the second question builds on
+// the first), new tokens before tokens to cast (same reason), and the three checks (they follow the story).
+const PAIRS={before1:['preference_strength','win_chance'],rights:['used','stays'],next2:['one_more_token','community'],
+  views:['views1','views2'],views1:['disconfirmation','efficacy'],views2:['disappointment','satisfaction']};
 const CELLS=[
   ...['small','large'].flatMap(s=>['win','loss'].flatMap(o=>['single','reusable'].map(r=>({study:2,stake:s,outcome:o,rights:r}))))
 ];
@@ -164,12 +170,15 @@ function newRun(forced){
     cell:cellId(c),study:c.study,stake:c.stake,outcome:c.outcome,rights:c.rights,
     pilot:PILOT,order:PILOT?pick(['outcomes_first','views_first']):'outcomes_first',
     member_order:pick([['seoyeon','yooyeon'],['yooyeon','seoyeon']]),responses:{},clips:{},pages:[]};
+  run.first={};Object.keys(PAIRS).forEach(k=>{run.first[k]=pick(PAIRS[k]);});
   run.tokens=CONFIG.tokens[run.stake];
   run.tokens_cast=CONFIG.cast[run.study](run.tokens);
 }
 const single=()=>run.rights==='single';
 const cast=()=>run.tokens_cast;
 const left=()=>single()?run.tokens-cast():run.tokens;
+const both=(k,a,b)=>run.first[k]===PAIRS[k][0]?a+b:b+a;              // two blocks in this participant's order
+const total=()=>left()+(run.responses.tokens_bought||0);           // tokens held at the next vote
 const castN=()=>cast()===1?'1 token':`${cast()} tokens`;          // "1 token" / "20 tokens"
 const castThe=()=>cast()===1?'The token you cast':`The ${cast()} tokens you cast`;
 const chosen=()=>run.responses.preferred_member;
@@ -204,6 +213,12 @@ function memberTile(id,mode){
   const w=winner()===id;
   return `<div class="member static${w?' winner':' loser'}"><img src="${m.photo}" alt=""><b>${m.name}</b>${id===chosen()?'<span class="tag you">Your member</span>':''}${w?' <span class="tag win">Winner</span>':''}</div>`;
 }
+// The tokens to cast appear once the person has chosen how many to buy; the list ends at the tokens they would then have
+function plan(){
+  const n=run.responses.tokens_bought;if(n===undefined)return '';
+  return `<p class="total" style="margin:30px 0 -12px"><b>You would have ${n?`${left()} + ${n} = ${total()}`:left()} tokens.</b></p>`+list('tokens_planned',"In next week's vote, how many tokens do you plan to cast?",total(),'');
+}
+const oneMore=()=>{const n=run.responses.tokens_bought;return n?`After buying the ${n===1?'token':'tokens'} you just chose, how likely would you be to buy one more (${money(CONFIG.price)})?`:`You chose to buy no new tokens. How likely would you be to buy one (${money(CONFIG.price)})?`;};
 const nextBtn=(label='Next')=>`<button class="next" id="next" disabled>${label}</button><div class="err" id="err"></div>`;
 const lastBtn=()=>nextBtn();   // the last page of the study is the thank-you page
 
@@ -223,7 +238,6 @@ const PAGES=[
  {id:'members',need:['preferred_member'],html:()=>`
   <h1>Imagine you are a fan of tripleS, a K-pop girl group.</h1>
   <div class="q">Which member do you like more?</div>
-  <p class="fine">Each clip follows the member in the middle.</p>
   <div class="members">${run.member_order.map(id=>memberTile(id,'clip')).join('')}</div>
   ${nextBtn()}`},
 
@@ -248,8 +262,8 @@ const PAGES=[
  // v22: one page became three, one kind of question on each
  {id:'before1',grp:'before',need:['preference_strength','win_chance'],html:()=>`
   <h1>Your ${cast()} tokens are cast. Before the count, a few questions.</h1>
-  ${scale('preference_strength',`How much more do you like ${nm(chosen())} than ${nm(other())}?`,'About the same','Much more')}
-  ${list('win_chance',`What is the chance that ${nm(chosen())} wins this vote?`,10,'',i=>i*10+'%',10,'Choose a percentage')}
+  ${both('before1',scale('preference_strength',`How much more do you like ${nm(chosen())} than ${nm(other())}?`,'About the same','Much more'),
+    list('win_chance',`What is the chance that ${nm(chosen())} wins this vote?`,10,'',i=>i*10+'%',10,'Choose a percentage'))}
   ${nextBtn()}`},
 
  {id:'before2',grp:'before',need:['influence_cast','influence_all'],html:()=>`
@@ -260,7 +274,7 @@ const PAGES=[
  {id:'before3',grp:'before',need:['check_tokens','check_cast','check_rights'],html:()=>`
   ${choice('check_tokens','Before this vote, how many tokens did you have?',[['0','0'],[String(CONFIG.tokens.small),String(CONFIG.tokens.small)],[String(CONFIG.tokens.large),String(CONFIG.tokens.large)],['unsure','Not sure']])}
   ${choice('check_cast','How many tokens did you cast in this vote?',[1,2,4,20,40].map(n=>[String(n),String(n)]).concat([['unsure','Not sure']]))}
-  ${choice('check_rights','What happens to a token after it is cast?',[['used','It is used up'],['stays','It stays in my balance'],['unsure','Not sure']])}
+  ${choice('check_rights','What happens to a token after it is cast?',(o=>run.first.rights==='used'?o:[o[1],o[0],o[2]])([['used','It is used up'],['stays','It stays in my balance'],['unsure','Not sure']]))}
   ${nextBtn()}`},
 
  {id:'result',need:[],html:()=>`
@@ -279,29 +293,29 @@ const PAGES=[
 
  // Outcomes: tokens planned (primary), new tokens (co-primary; compared only within single-use cells), one more token,
  // community activities with other fans (social engagement) (Dongwon, E1-E5; items changed by Bruce 2026-12-21)
- {id:'next1',grp:'next',need:['tokens_planned','tokens_bought'],html:()=>`
+ {id:'next1',grp:'next',need:['tokens_bought','tokens_planned'],html:()=>`
   <h1>Next week, fans vote again.</h1>
   <p>Keep imagining you are a fan of tripleS. Next week's vote decides ${CONFIG.topic2}: ${mine(chosen())} or ${nm(other())}.</p>
   <div class="box"><div class="big">You have ${left()} tokens now.</div>${tokens(run.tokens,run.tokens-left())}<div class="fine">${single()?'Dashed circles are used up. ':''}Each new token costs ${money(CONFIG.price)}.</div></div>
-  ${list('tokens_planned',"In next week's vote, how many tokens do you plan to cast?",CONFIG.plannedMax,'Count the tokens you have now and any new tokens you would buy.')}
   ${list('tokens_bought',"How many new tokens would you buy before next week's vote?",CONFIG.buyMax,'Answer as if you were paying with your own money.',i=>`${i} ${i===1?'token':'tokens'} (${money(i*CONFIG.price)})`)}
+  <div id="plan">${plan()}</div>
   ${lastBtn('next1')}`},
 
  {id:'next2',grp:'next',need:['one_more_token','community'],html:()=>`
-  ${scale('one_more_token',"How likely are you to buy one more token before next week's vote?",'Very unlikely','Very likely')}
-  ${scale('community','Before the next vote, how likely are you to join community activities with other fans, such as posting or chatting?','Very unlikely','Very likely')}
+  ${both('next2',scale('one_more_token',oneMore(),'Very unlikely','Very likely'),
+    scale('community','Before the next vote, how likely are you to join community activities with other fans, such as posting or chatting?','Very unlikely','Very likely'))}
   ${lastBtn('next2')}`},
 
  // After the outcome: disconfirmation, future efficacy, disappointment, satisfaction (Dongwon, F2)
  {id:'views1',grp:'views',need:['disconfirmation','efficacy'],html:()=>`
   <h1>How much do you agree with each statement?</h1>
-  ${scale('disconfirmation','My tokens had less influence than I expected.','Strongly disagree','Strongly agree')}
-  ${scale('efficacy',"Casting tokens is an effective way to shape the group's future decisions.",'Strongly disagree','Strongly agree')}
+  ${both('views1',scale('disconfirmation',`The ${castN()} I cast had less influence on the result than I expected.`,'Strongly disagree','Strongly agree'),
+    scale('efficacy',"Casting tokens is an effective way to shape the group's future decisions.",'Strongly disagree','Strongly agree'))}
   ${lastBtn('views1')}`},
 
  {id:'views2',grp:'views',need:()=>['disappointment',...(CONFIG.askSatisfaction?['satisfaction']:[])],html:()=>`
-  ${scale('disappointment','How disappointed are you with the vote result for the member you chose?','Not at all','Very')}
-  ${CONFIG.askSatisfaction?scale('satisfaction','How satisfied are you with the company that runs the group\'s app and its votes?','Not at all','Very'):''}
+  ${both('views2',scale('disappointment','How disappointed are you with the vote result for the member you chose?','Not at all','Very'),
+    CONFIG.askSatisfaction?scale('satisfaction',"How satisfied are you with the company that runs the group's app and its votes?",'Not at all','Very'):'')}
   ${lastBtn('views2')}`},
 
  {id:'end',need:[],html:()=>`
@@ -312,6 +326,7 @@ const PAGES=[
 // Main run: outcomes page, then views page. Pilot (?pilot): the order is drawn per participant and saved in run.order (Dongwon, F3)
 function seq(){
   const s=PAGES.filter(P=>!P.show||P.show());
+  if(run&&run.first.views==='views2'){const i=s.findIndex(P=>P.id==='views1');s.splice(i,2,s[i+1],s[i]);}
   if(run&&run.order==='views_first'){const g=x=>s.filter(P=>P.grp===x),a=s.findIndex(P=>P.grp==='next'),n=g('next'),v=g('views');s.splice(a,n.length+v.length,...v,...n);}
   return s;
 }
@@ -347,7 +362,14 @@ function wire(P){
   app.querySelectorAll('[data-name]').forEach(g=>g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     g.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));
     const v=b.dataset.v;run.responses[g.dataset.name]=/^\d+$/.test(v)?Number(v):v;upd();}));
-  app.querySelectorAll('select[data-list]').forEach(s=>s.onchange=()=>{run.responses[s.dataset.list]=s.value===''?undefined:Number(s.value);upd();});
+  const lists=()=>app.querySelectorAll('select[data-list]').forEach(s=>s.onchange=()=>{
+    const r=run.responses;r[s.dataset.list]=s.value===''?undefined:Number(s.value);
+    if(s.dataset.list==='tokens_bought'){
+      if(r.tokens_planned>total())r.tokens_planned=undefined;      // fewer new tokens than before: a plan above the new total is asked again
+      $('#plan').innerHTML=plan();if(r.tokens_planned!==undefined)$('#tokens_planned').value=String(r.tokens_planned);lists();
+    }
+    upd();});
+  lists();
   app.querySelectorAll('.member[data-member]').forEach(b=>{
     b.onclick=()=>{app.querySelectorAll('.member[data-member]').forEach(x=>{x.setAttribute('aria-pressed',x===b);});run.responses.preferred_member=b.dataset.member;upd();};
     const v=b.querySelector('video'),id=b.dataset.member;run.clips[id]=run.clips[id]||{played:false,ended:false};
@@ -371,7 +393,7 @@ function renderPrint(){
   const shownRights=new Set();let html='';
   list.forEach((id,k)=>{
     const c=CELLS.find(x=>cellId(x)===id);if(!c)return;
-    newRun(c);run.member_order=['seoyeon','yooyeon'];run.responses.preferred_member='seoyeon';
+    newRun(c);run.member_order=['seoyeon','yooyeon'];run.responses.preferred_member='seoyeon';run.responses.tokens_bought=3;Object.keys(PAIRS).forEach(x=>{run.first[x]=PAIRS[x][0];});
     let pages=seq().slice(0,k===0?counted()+1:counted());
     if(k>0)pages=pages.filter(P=>!['welcome','about','check','views1','views2','next2','before2'].includes(P.id)&&!(['members','rules'].includes(P.id)&&shownRights.has(run.rights)));
     shownRights.add(run.rights);
