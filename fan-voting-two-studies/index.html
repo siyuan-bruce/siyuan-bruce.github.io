@@ -127,7 +127,7 @@ select.list:focus{outline:2px solid var(--accent);outline-offset:2px}
 // single-use tokens, everyone casts 1 token. Study 2: stake x outcome x rights type (single-use vs reusable), everyone
 // casts half. Every vote is the participant's first vote. 12 cells, between subjects.
 const CONFIG={
-  version:'fan-voting-2026-12-23-v25',
+  version:'fan-voting-2026-12-23-v26',
   waitSeconds:5,                       // counting wait after the vote (Kim et al. 2019, Exp. 4)
   money:'$', price:3,               // one voting token in the story; in the group's app a digital card costs $2.99 and gives one token; rounded to $3 so that totals are whole dollars
   tokens:{small:4,large:40},           // median pre-vote token balance of small and large first-time voters (4 and 41)
@@ -263,7 +263,7 @@ const PAGES=[
  {id:'before1',grp:'before',need:['preference_strength','win_chance'],html:()=>`
   <h1>Your ${cast()} tokens are cast. Before the count, a few questions.</h1>
   ${both('before1',scale('preference_strength',`How much more do you like ${nm(chosen())} than ${nm(other())}?`,'About the same','Much more'),
-    list('win_chance',`What is the chance that ${nm(chosen())} wins this vote?`,10,'',i=>i*10+'%',10,'Choose a percentage'))}
+    list('win_chance',`What do you think is the chance that ${nm(chosen())} wins this vote?`,10,'',i=>i*10+'%',10,'Choose a percentage'))}
   ${nextBtn()}`},
 
  {id:'before2',grp:'before',need:['influence_cast','influence_all'],html:()=>`
