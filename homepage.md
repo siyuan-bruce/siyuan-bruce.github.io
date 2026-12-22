@@ -752,7 +752,7 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
       His research asks how blockchain&rsquo;s unique features change user behavior and how generative AI reshapes the organization of expertise inside firms. His work appears in the <em>Journal of Management Information Systems</em> (JMIS, FT50).
     </p>
     <p>
-      He has contributed to HKMA white papers on central bank digital currencies and quantum computing, and his <a href="/policy.html">policy work</a> has been covered by more than 70 news outlets. Before HKUST, he spent two years as a blockchain engineer at the <a href="https://www.ventures.hsbc.com/en/about-us">HSBC Laboratory</a>.
+      He has contributed to Hong Kong Monetary Authority white papers on central bank digital currencies and quantum computing, and his <a href="/policy.html">policy work</a> has been covered by more than 70 news outlets. Before HKUST, he spent two years as a blockchain engineer at the <a href="https://www.ventures.hsbc.com/en/about-us">HSBC Laboratory</a>.
     </p>
     <p class="profile-note">Siyuan (思远, Sīyuǎn) is pronounced <em>suh-ywen</em>; he goes by Bruce.</p>
     <!-- 2026-11-21 (Bruce): reviewing and the IS Reading Group left the bio (Service page; Best Reviewer Award under Research > Awards). The policy paragraph is two sentences; outlet names and the 2021 Global CBDC Challenge finals sit on the Policy page. -->
@@ -1050,7 +1050,7 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
         <div class="news-date">Oct 2023</div>
         <span class="news-cat">Paper</span>
         <div class="news-content">
-          Joint policy paper "e-HKD Pilot Programme" published by the <a href="https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2023/20231030e3a1.pdf"><strong>HKMA</strong></a>.
+          Joint policy paper "e-HKD Pilot Programme" published by the <a href="https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2023/20231030e3a1.pdf"><strong>Hong Kong Monetary Authority</strong></a>.
         </div>
       </div>
       <div class="news-item cat-paper">
