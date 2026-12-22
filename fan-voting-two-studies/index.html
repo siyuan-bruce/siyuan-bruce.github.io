@@ -79,6 +79,9 @@ select.list:focus{outline:2px solid var(--accent);outline-offset:2px}
 <script>
 'use strict';
 // ---- Settings (edit here). Numbers come from the field data unless noted. ----
+// v21 (2026-12-22, Bruce: "2", choosing to drop Study 1): one study, the former Study 2. Stake (4 vs 40 tokens) x outcome
+// (win vs loss) x rights type (single-use vs reusable); everyone casts half. 8 cells, between subjects. Labels keep the
+// former names (study 2, S2-<stake>-<outcome>-<rights>) so the live Qualtrics randomizer stays as tested.
 // v20 (2026-12-21, Bruce): fans buy voting tokens directly, no cards; membership question dropped; the social item asks about
 // community activities; satisfaction is 1-7 like every other rating. Conditions, stakes and counts unchanged from v19.
 // v19 (2026-12-14): 1-7 scales label 4 as a benchmark (Bruce, queue comment). Design unchanged from v18.
@@ -87,11 +90,11 @@ select.list:focus{outline:2px solid var(--accent);outline-offset:2px}
 // single-use tokens, everyone casts 1 token. Study 2: stake x outcome x rights type (single-use vs reusable), everyone
 // casts half. Every vote is the participant's first vote. 12 cells, between subjects.
 const CONFIG={
-  version:'two-studies-2026-12-21-v20',
+  version:'fan-voting-2026-12-22-v21',
   waitSeconds:5,                       // counting wait after the vote (Kim et al. 2019, Exp. 4)
   money:'$', price:2.99,               // one voting token in the story; in the group's app a digital card costs this much and gives one token
   tokens:{small:4,large:40},           // median pre-vote token balance of small and large first-time voters (4 and 41)
-  cast:{1:()=>1,2:t=>t/2},             // fixed rule by study: Study 1 casts 1 token, Study 2 casts half, 2 of 4 or 20 of 40 (Dongwon, comments 17 and 23)
+  cast:{2:t=>t/2},                     // fixed rule: everyone casts half, 2 of 4 or 20 of 40 (Dongwon, comments 17 and 23); Study 1 (cast 1) dropped 2026-12-22
   roundVoters:3600, roundTokens:18000, // median round in the sample: 3,616 voters casting 17,850 tokens
   tally:{winner:54,loser:46},          // share of tokens in the first vote (same for every cell)
   plannedMax:80,                       // planned tokens for the next vote: list 0-80 (40 held under reusable rights + up to 40 new tokens)
@@ -107,7 +110,6 @@ const CONFIG={
   topic2:'which member appears on the cover of the next single'
 };
 const CELLS=[
-  ...['small','large'].flatMap(s=>['win','loss'].map(o=>({study:1,stake:s,outcome:o,rights:'single'}))),
   ...['small','large'].flatMap(s=>['win','loss'].flatMap(o=>['single','reusable'].map(r=>({study:2,stake:s,outcome:o,rights:r}))))
 ];
 const cellId=c=>c.study===1?`S1-${c.stake}-${c.outcome}`:`S2-${c.stake}-${c.outcome}-${c.rights}`;
@@ -195,7 +197,7 @@ const PAGES=[
   <div class="members">${run.member_order.map(id=>memberTile(id,'clip')).join('')}</div>
   ${nextBtn()}`},
 
- // First vote; fixed casting rule (Study 1: 1 token; Study 2: half of the tokens held), so tokens cast follow the design only (Dongwon, comments 10 and 14)
+ // First vote; fixed casting rule (half of the tokens held), so tokens cast follow the design only (Dongwon, comments 10 and 14)
  {id:'vote',need:[],html:()=>`
   <h1>Fans are voting.</h1>
   <p>You have bought tokens before, but this is the first fan vote you take part in. The vote decides ${CONFIG.topic1}. <b>${nm(chosen())}</b> and <b>${nm(other())}</b> are the candidates. The member who receives more tokens wins.</p>
@@ -206,13 +208,13 @@ const PAGES=[
   ${nextBtn(`Cast my ${cast()===1?'token':cast()+' tokens'}`)}`},
 
  // Before the outcome: mechanism items, then comprehension checks of the stake, tokens cast and rights type (Dongwon, F1 and G1)
- {id:'before',need:()=>['preference_strength','win_chance','influence_all','influence_cast','check_tokens','check_cast',...(run.study===2?['check_rights']:[])],html:()=>`
+ {id:'before',need:()=>['preference_strength','win_chance','influence_cast','influence_all','check_tokens','check_cast',...(run.study===2?['check_rights']:[])],html:()=>`
   <h1>Before the result</h1>
   <p>Your tokens are cast. Please answer these questions before the tokens are counted.</p>
   ${scale('preference_strength',`How much more do you like ${nm(chosen())} than ${nm(other())}?`,'About the same','Much more')}
   <div class="q">What is the chance that ${nm(chosen())} wins this vote?</div><div class="pct" data-name="win_chance">${Array.from({length:11},(_,i)=>`<button type="button" class="opt" data-v="${i*10}" aria-pressed="false">${i*10}%</button>`).join('')}</div>
-  ${scale('influence_all',`If you cast all ${run.tokens} tokens, how much do you expect them to change which member wins?`,'Not at all','A great deal')}
   ${scale('influence_cast',`How much do you expect ${castThe().toLowerCase()} to change which member wins?`,'Not at all','A great deal')}
+  ${scale('influence_all',`If you had cast all ${run.tokens} tokens, how much would you expect them to change which member wins?`,'Not at all','A great deal')}
   ${choice('check_tokens','Before this vote, how many tokens did you hold?',[['0','0'],[String(CONFIG.tokens.small),String(CONFIG.tokens.small)],[String(CONFIG.tokens.large),String(CONFIG.tokens.large)],['unsure','Not sure']])}
   ${choice('check_cast','How many tokens did you cast in this vote?',[1,2,4,20,40].map(n=>[String(n),String(n)]).concat([['unsure','Not sure']]))}
   ${run.study===2?choice('check_rights','What happens to a token after it is cast?',[['used','It is used up'],['stays','It stays in my balance'],['unsure','Not sure']]):''}
