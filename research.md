@@ -184,9 +184,11 @@ key: page-research
   <li class="row paper" id="mobile-widget-adoption">
     <span class="key s2">Under review</span>
     <div>
-      <div class="paper-title">Ambient Information and Selective Entry: Evidence from Mobile Widget Adoption</div>
+      <div class="paper-title">Out-of-App Information and Digital Engagement: Evidence from Home-Screen Widgets</div>
       <div class="authors"><strong>Siyuan Jin</strong>, Haiting Lin, Jinglong Zhang, Jinan Lin, Zike Cao, Liangfei Qiu</div>
       <div class="actions">
+        <!-- 2026-12-23 (Bruce): the introduction only, not the full draft -->
+        <a href="/paper/Widget_Introduction.pdf">Introduction</a>
         <details><summary>4 talks</summary>
           <ul class="bullets">
             <!-- 2026-12-14 (Bruce): Haiting Lin presented at CIST; co-authors also presented at the MISQ PDW and the ISS ISR PDW; the CV marks all three with * -->
