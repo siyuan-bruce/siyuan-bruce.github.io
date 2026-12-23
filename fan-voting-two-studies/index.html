@@ -52,6 +52,7 @@ p{margin:0 0 12px}
 .tokens{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
 .t{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c7d2fe,#6d7fd6);border:1px solid #4a5aa8}
 .t.used{background:#eee;border:1px dashed #999}
+.tokens.typ .t{background:#d9dce4;border:1px solid #9aa1b0}
 .tokens.many{gap:3px}
 .tokens.many .t{width:14px;height:14px}
 .big{font-size:22px;font-weight:700}
@@ -132,7 +133,7 @@ select.list:focus{outline:2px solid var(--accent);outline-offset:2px}
 // single-use tokens, everyone casts 1 token. Study 2: stake x outcome x rights type (single-use vs reusable), everyone
 // casts half. Every vote is the participant's first vote. 12 cells, between subjects.
 const CONFIG={
-  version:'fan-voting-2026-12-23-v29',
+  version:'fan-voting-2026-12-24-v33',
   waitSeconds:5,                       // counting wait after the vote (Kim et al. 2019, Exp. 4)
   money:'$', price:3,               // one voting token in the story; in the group's app a digital card costs $2.99 and gives one token; rounded to $3 so that totals are whole dollars
   tokens:{small:4,large:40},           // median pre-vote token balance of small and large first-time voters (4 and 41)
@@ -140,6 +141,7 @@ const CONFIG={
   roundVoters:80, roundTokens:400,     // a small vote, so that 20 tokens are 5% and 2 are 0.5% of all tokens cast; largest voter in 103 real votes: median 6.2% (Bruce 2026-12-23)
   tally:{winner:54,loser:46},          // share of tokens in the first vote (same for every cell)
   buyMax:40,                           // new tokens before the next vote: list 0-40, each option with its price (Bruce 2026-12-11, comment 30)
+  typicalHeld:10,                      // v32: "A typical fan has 10 tokens" (twice the 5 a typical fan casts, since everyone casts half); 40 tokens are 4 times and 4 tokens are 0.4 times as many
   typicalCast:5,                       // "A typical fan casts about 5 tokens in a vote." (17,850 tokens / 3,616 voters; replaces the share line, Bruce 2026-12-11, comment 20)
   askSatisfaction:true,                // satisfaction with the company, 1-7 (item from Kim et al. 2019, Exp. 4, who use 1-10)
   pilot:false,                         // true (or ?pilot in the link) randomizes whether the outcomes page or the views page comes first (pilot of 100)
@@ -185,6 +187,8 @@ const left=()=>single()?run.tokens-cast():run.tokens;
 const both=(k,a,b)=>run.first[k]===PAIRS[k][0]?a+b:b+a;              // two blocks in this participant's order
 const total=()=>left()+(run.responses.tokens_bought||0);           // tokens held at the next vote
 const castN=()=>cast()===1?'1 token':`${cast()} tokens`;          // "1 token" / "20 tokens"
+// v32: the tokens held against a typical fan's, in words (40 against 10: "4 times as many"; 4 against 10: "fewer than half as many"); v31 compared the tokens cast
+const vsTypical=()=>run.tokens>CONFIG.typicalHeld?(run.tokens/CONFIG.typicalHeld)+' times as many':'fewer than half as many';
 const castThe=()=>cast()===1?'The token you cast':`The ${cast()} tokens you cast`;
 const chosen=()=>run.responses.preferred_member;
 const other=()=>run.member_order.find(m=>m!==chosen());
@@ -192,8 +196,8 @@ const winner=()=>run.outcome==='win'?chosen():other();
 // v22: names only; the page tags the chosen member as "your member" (v14 to v21 numbered the members by position)
 const nm=id=>CONFIG.members[id].name,mine=id=>nm(id)+(id===chosen()?' (your member)':'');
 // The rights manipulation: the only sentence that differs between single-use and reusable cells
-// Reusable wording follows Dongwon (Bruce 2026-12-11, comment 25)
-const rightsRule=()=>single()?'<b>A cast token is used up,</b> so you cannot cast it again in later votes.':'<b>A cast token stays in your balance,</b> so you can cast it again in later votes.';
+// Reusable wording followed Dongwon until v29 ("A cast token stays in your balance"); v30 says the token returns after the vote, after 3 of 5 pilot participants missed the check (Bruce 2026-12-24)
+const rightsRule=()=>single()?'<b>A cast token is used up,</b> so you cannot cast it again in later votes.':'<b>A cast token returns to you after the vote,</b> so you can cast it again in later votes.';
 
 // ---- Small builders ----
 // v19: every 1-7 scale also labels its midpoint, 4, as a benchmark (Bruce 2026-12-14, queue comment on p. 1)
@@ -217,7 +221,7 @@ function slider(name,question,max,hint,step=1,unit='',less='One fewer',more='One
   const v=run.responses[name];
   return `<div class="q"><label for="${name}">${question}</label></div>${hint?`<p class="fine">${hint}</p>`:''}<div class="slide${v===undefined?'':' set'}" data-slide="${name}" style="--x:${v===undefined?0:100*v/max}%"><div class="slv" aria-live="polite">${v===undefined?'Click or drag on the line':SL[name](v)}</div><div class="slrow"><button type="button" class="slb" data-d="-1" aria-label="${less}">−</button><div class="slt"><u></u><i></i><input type="range" id="${name}" min="0" max="${max}" step="${step}" value="${v===undefined?0:v}"></div><button type="button" class="slb" data-d="1" aria-label="${more}">+</button></div><div class="ends"><span>0${unit}</span><span>${max}${unit}</span></div></div>`;
 }
-function tokens(n,used=0){return `<div class="tokens${n>20?' many':''}" aria-label="${n} tokens">${Array.from({length:n},(_,i)=>`<span class="t${i<used?' used':''}"></span>`).join('')}</div>`;}
+function tokens(n,used=0,typ=false){return `<div class="tokens${n>20||(typ&&run.tokens>20)?' many':''}${typ?' typ':''}" aria-label="${n} tokens">${Array.from({length:n},(_,i)=>`<span class="t${i<used?' used':''}"></span>`).join('')}</div>`;}
 function memberTile(id,mode){
   const m=CONFIG.members[id];
   if(mode==='clip')return `<button type="button" class="member" data-member="${id}" aria-pressed="false"><video src="${m.video}" poster="${m.photo}" muted playsinline autoplay preload="auto"></video><b><i></i>${m.name}</b></button>`;
@@ -260,6 +264,7 @@ const PAGES=[
  {id:'rules',grp:'vote',need:[],html:()=>`
   <h1>How fan votes work</h1>
   <ul class="rules"><li>Fans vote with <b>tokens</b>. Each token costs ${money(CONFIG.price)} in the group's app.</li>
+  <li>About ${CONFIG.roundVoters} fans vote. A typical fan has ${CONFIG.typicalHeld} tokens.</li>
   <li>The member who receives more tokens wins.</li>
   <li>${rightsRule()}</li></ul>
   ${nextBtn()}`},
@@ -268,10 +273,12 @@ const PAGES=[
  {id:'vote',need:[],html:()=>`
   <h1>Your first vote</h1>
   <p><b>${CONFIG.topic1}</b> ${mine(chosen())} or ${nm(other())}?</p>
-  <div class="box"><div class="big">You have ${run.tokens} tokens.</div><div class="fine">You bought them earlier.</div>${tokens(run.tokens)}</div>
+  <div class="box"><div class="big">You have ${run.tokens} tokens.</div><div class="fine">You bought them earlier.</div>${tokens(run.tokens)}
+   <p style="margin:10px 0 0">A typical fan has ${CONFIG.typicalHeld} tokens.</p>${tokens(CONFIG.typicalHeld,0,true)}
+   <p style="margin:6px 0 0"><b>You have ${vsTypical()} as a typical fan.</b></p></div>
   <div class="box"><div class="big">You cast ${cast()} of your ${run.tokens} tokens for ${nm(chosen())}.</div>
-   <p style="margin:6px 0 0">${single()?`These ${cast()} will be used up. You will have ${left()} left for later votes.`:`These ${cast()} will stay in your balance. You will still have ${left()} for later votes.`}</p>
-   <p style="margin:6px 0 0"><b>Your ${cast()} tokens are about ${100*cast()/CONFIG.roundTokens}% of all tokens cast in this vote.</b> A typical fan casts about ${CONFIG.typicalCast} tokens.</p></div>
+   <p style="margin:6px 0 0">${single()?`<b>These ${cast()} will be used up.</b> You will have ${left()} left for later votes.`:`<b>These ${cast()} will return to you after the vote.</b> You will still have ${left()} for later votes.`}</p>
+   <p style="margin:6px 0 0"><b>Your ${cast()} tokens are about ${100*cast()/CONFIG.roundTokens}% of all tokens cast in this vote. A typical fan casts about ${CONFIG.typicalCast} tokens.</b></p></div>
   ${nextBtn(`Cast my ${cast()} tokens`)}`},
 
  // Before the outcome: mechanism items, then comprehension checks of the stake, tokens cast and rights type (Dongwon, F1 and G1).
@@ -285,7 +292,7 @@ const PAGES=[
  {id:'before3',grp:'before',need:['check_tokens','check_cast','check_rights'],html:()=>`
   ${choice('check_tokens','Before this vote, how many tokens did you have?',[['0','0'],[String(CONFIG.tokens.small),String(CONFIG.tokens.small)],[String(CONFIG.tokens.large),String(CONFIG.tokens.large)],['unsure','Not sure']])}
   ${choice('check_cast','How many tokens did you cast in this vote?',[1,2,4,20,40].map(n=>[String(n),String(n)]).concat([['unsure','Not sure']]))}
-  ${choice('check_rights','What happens to a token after it is cast?',(o=>run.first.rights==='used'?o:[o[1],o[0],o[2]])([['used','It is used up'],['stays','It stays in my balance'],['unsure','Not sure']]))}
+  ${choice('check_rights','What happens to a token after it is cast?',(o=>run.first.rights==='used'?o:[o[1],o[0],o[2]])([['used','It is used up'],['stays','It returns to me after the vote'],['unsure','Not sure']]))}
   ${nextBtn()}`},
 
  {id:'before2',grp:'before',need:['voter_size','influence_cast','influence_all'],html:()=>`
@@ -300,7 +307,7 @@ const PAGES=[
   <div class="tally">${run.member_order.map(id=>{const w=id===winner(),v=w?CONFIG.tally.winner:CONFIG.tally.loser;return `<span class="${w?'w':'l'}" style="width:${v}%">${nm(id)} ${v}%</span>`;}).join('')}</div>
   <p class="fine">Share of all tokens cast.</p>
   <div class="members small">${run.member_order.map(id=>memberTile(id,'result')).join('')}</div>
-  <p>${single()?`The ${castN()} you cast are used up. You have ${left()} left.`:`The ${castN()} you cast stay in your balance. You still have ${left()} tokens.`}</p>
+  <p>${single()?`The ${castN()} you cast are used up. You have ${left()} left.`:`The ${castN()} you cast return to you. You still have ${left()} tokens.`}</p>
   ${nextBtn()}`},
 
  // Outcome check right after the result page (Dongwon, G1)
