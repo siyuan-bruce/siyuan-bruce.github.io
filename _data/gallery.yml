@@ -16,6 +16,10 @@
           file: 2026_WISE_talk.jpg
           caption: "Presenting my job market paper at WISE 2026, Lisbon."
           pos: "center 58%"
+        - id: 2026-jeronimos-friends
+          file: 2026_Jeronimos_friends.jpg
+          caption: "With friends at the Jerónimos Monastery during the conference trip."
+          pos: "center 38%"
     - title: "Wharton AI Conference, San Francisco, USA"
       date: "2026"
       text: >-
