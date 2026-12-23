@@ -108,7 +108,7 @@ select.list:focus{outline:2px solid var(--accent);outline-offset:2px}
 .slrow{display:flex;align-items:center;gap:20px}.slb{flex:none;width:40px;height:40px;border:1.5px solid #999;border-radius:50%;background:#fff;color:var(--ink);font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0;touch-action:manipulation}
 .slt{position:relative;flex:1;height:44px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.slt u{position:absolute;left:0;right:0;top:18px;height:8px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--x),#d5d9e2 var(--x))}
 .slt i{position:absolute;left:var(--x);top:9px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px #fff;display:none}.slide.set .slt i{display:block}
-.slt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.slt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}.slide .ends{margin:0 60px}
+.slt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.slide:not(.ptr) .slt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}.slide .ends{margin:0 60px}
 </style>
 </head>
 <body>
@@ -132,7 +132,7 @@ select.list:focus{outline:2px solid var(--accent);outline-offset:2px}
 // single-use tokens, everyone casts 1 token. Study 2: stake x outcome x rights type (single-use vs reusable), everyone
 // casts half. Every vote is the participant's first vote. 12 cells, between subjects.
 const CONFIG={
-  version:'fan-voting-2026-12-23-v27',
+  version:'fan-voting-2026-12-23-v28',
   waitSeconds:5,                       // counting wait after the vote (Kim et al. 2019, Exp. 4)
   money:'$', price:3,               // one voting token in the story; in the group's app a digital card costs $2.99 and gives one token; rounded to $3 so that totals are whole dollars
   tokens:{small:4,large:40},           // median pre-vote token balance of small and large first-time voters (4 and 41)
@@ -144,8 +144,8 @@ const CONFIG={
   askSatisfaction:true,                // satisfaction with the company, 1-7 (item from Kim et al. 2019, Exp. 4, who use 1-10)
   pilot:false,                         // true (or ?pilot in the link) randomizes whether the outcomes page or the views page comes first (pilot of 100)
   members:{
-    seoyeon:{name:'Seoyeon',video:'media/seoyeon_20261223_even_5s.mp4',photo:'media/seoyeon_20261223_even.jpg'},
-    yooyeon:{name:'Yooyeon',video:'media/yooyeon_20261223_even_5s.mp4',photo:'media/yooyeon_20261223_even.jpg'}
+    seoyeon:{name:'Seoyeon',video:'media/seoyeon_20261223_match_5s.mp4',photo:'media/seoyeon_20261223_match.jpg'},
+    yooyeon:{name:'Yooyeon',video:'media/yooyeon_20261223_match_5s.mp4',photo:'media/yooyeon_20261223_match.jpg'}
   },
   topic1:'Who gives the solo performance at the next concert?',
   topic2:'who appears on the cover of the next single'
@@ -211,11 +211,11 @@ function choice(name,question,opts){
 function list(name,question,max,hint,label=i=>String(i),step=1,first='Choose a number'){
   return `<div class="q"><label for="${name}">${question}</label></div>${hint?`<p class="fine">${hint}</p>`:''}<select class="list" id="${name}" data-list="${name}"><option value="" selected disabled>${first}</option>${Array.from({length:max+1},(_,i)=>`<option value="${i*step}">${label(i)}</option>`).join('')}</select>${PRINT?`<p class="fine">Preview only, the list's options: ${[0,1,2].map(label).join(', ')}, ... , ${label(max)}.</p>`:''}`;
 }
-// Token counts on a line: no handle until the person clicks or drags (no starting value); - and + move by one
-const tk=i=>`${i} ${i===1?'token':'tokens'}`,SL={tokens_bought:i=>`${tk(i)} (${money(i*CONFIG.price)})`,tokens_planned:tk};
-function slider(name,question,max,hint){
+// Token counts and the chance of winning on a line: no handle until the person clicks or drags (no starting value); - and + move by one step
+const tk=i=>`${i} ${i===1?'token':'tokens'}`,SL={win_chance:i=>i+'%',tokens_bought:i=>`${tk(i)} (${money(i*CONFIG.price)})`,tokens_planned:tk};
+function slider(name,question,max,hint,step=1,unit='',less='One fewer',more='One more'){
   const v=run.responses[name];
-  return `<div class="q"><label for="${name}">${question}</label></div>${hint?`<p class="fine">${hint}</p>`:''}<div class="slide${v===undefined?'':' set'}" data-slide="${name}" style="--x:${v===undefined?0:100*v/max}%"><div class="slv" aria-live="polite">${v===undefined?'Click or drag on the line':SL[name](v)}</div><div class="slrow"><button type="button" class="slb" data-d="-1" aria-label="One fewer">−</button><div class="slt"><u></u><i></i><input type="range" id="${name}" min="0" max="${max}" step="1" value="${v===undefined?0:v}"></div><button type="button" class="slb" data-d="1" aria-label="One more">+</button></div><div class="ends"><span>0</span><span>${max}</span></div></div>`;
+  return `<div class="q"><label for="${name}">${question}</label></div>${hint?`<p class="fine">${hint}</p>`:''}<div class="slide${v===undefined?'':' set'}" data-slide="${name}" style="--x:${v===undefined?0:100*v/max}%"><div class="slv" aria-live="polite">${v===undefined?'Click or drag on the line':SL[name](v)}</div><div class="slrow"><button type="button" class="slb" data-d="-1" aria-label="${less}">−</button><div class="slt"><u></u><i></i><input type="range" id="${name}" min="0" max="${max}" step="${step}" value="${v===undefined?0:v}"></div><button type="button" class="slb" data-d="1" aria-label="${more}">+</button></div><div class="ends"><span>0${unit}</span><span>${max}${unit}</span></div></div>`;
 }
 function tokens(n,used=0){return `<div class="tokens${n>20?' many':''}" aria-label="${n} tokens">${Array.from({length:n},(_,i)=>`<span class="t${i<used?' used':''}"></span>`).join('')}</div>`;}
 function memberTile(id,mode){
@@ -279,7 +279,7 @@ const PAGES=[
  {id:'before1',grp:'before',need:['preference_strength','win_chance'],html:()=>`
   <h1>Your ${cast()} tokens are cast. Before the count, a few questions.</h1>
   ${both('before1',scale('preference_strength',`How much more do you like ${nm(chosen())} than ${nm(other())}?`,'About the same','Much more'),
-    list('win_chance',`What do you think is the chance that ${nm(chosen())} wins this vote?`,10,'',i=>i*10+'%',10,'Choose a percentage'))}
+    slider('win_chance',`What do you think is the chance that ${nm(chosen())} wins this vote?`,100,'',5,'%','Lower','Higher'))}
   ${nextBtn()}`},
 
  {id:'before3',grp:'before',need:['check_tokens','check_cast','check_rights'],html:()=>`
@@ -384,17 +384,18 @@ function wire(P){
     upd();});
   lists();
   const slides=()=>app.querySelectorAll('[data-slide]').forEach(d=>{
-    const k=d.dataset.slide,inp=d.querySelector('input'),t=d.querySelector('.slt'),max=Number(inp.max),r=run.responses;let on=false;
+    const k=d.dataset.slide,inp=d.querySelector('input'),t=d.querySelector('.slt'),max=Number(inp.max),st=Number(inp.step),r=run.responses;let on=false;
     const draw=v=>{d.classList.toggle('set',v!==undefined);inp.value=v||0;d.style.setProperty('--x',100*(v||0)/max+'%');d.querySelector('.slv').textContent=v===undefined?'Click or drag on the line':SL[k](v);};
-    const at=e=>{const b=t.getBoundingClientRect();return Math.round(Math.min(1,Math.max(0,(e.clientX-b.left)/b.width))*max);};
+    const at=e=>{const b=t.getBoundingClientRect();return Math.round(Math.min(1,Math.max(0,(e.clientX-b.left)/b.width))*max/st)*st;};
     const save=v=>{draw(v);r[k]=v;
       if(k==='tokens_bought'){if(r.tokens_planned>total())r.tokens_planned=undefined;$('#plan').innerHTML=plan();slides();}   // fewer new tokens than before: a plan above the new total is asked again
       upd();};
-    t.onpointerdown=e=>{on=true;try{t.setPointerCapture(e.pointerId);}catch(x){}draw(at(e));};
+    t.onpointerdown=e=>{on=true;d.classList.add('ptr');try{t.setPointerCapture(e.pointerId);}catch(x){}draw(at(e));};
     t.onpointermove=e=>{if(on)draw(at(e));};
     t.onpointerup=e=>{if(on){on=false;save(at(e));inp.focus({preventScroll:true});}};
     t.onpointercancel=()=>{if(on){on=false;draw(r[k]);}};      // the finger was scrolling the page: keep the earlier answer
-    d.querySelectorAll('.slb').forEach(b=>b.onclick=()=>save(Math.min(max,Math.max(0,(r[k]===undefined?0:r[k])+Number(b.dataset.d)))));
+    d.querySelectorAll('.slb').forEach(b=>b.onclick=()=>save(Math.min(max,Math.max(0,(r[k]===undefined?0:r[k])+st*Number(b.dataset.d)))));
+    inp.onkeydown=()=>d.classList.remove('ptr');
     inp.oninput=()=>save(Number(inp.value));
   });
   slides();
