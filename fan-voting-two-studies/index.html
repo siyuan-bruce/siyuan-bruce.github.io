@@ -132,7 +132,7 @@ select.list:focus{outline:2px solid var(--accent);outline-offset:2px}
 // single-use tokens, everyone casts 1 token. Study 2: stake x outcome x rights type (single-use vs reusable), everyone
 // casts half. Every vote is the participant's first vote. 12 cells, between subjects.
 const CONFIG={
-  version:'fan-voting-2026-12-23-v28',
+  version:'fan-voting-2026-12-23-v29',
   waitSeconds:5,                       // counting wait after the vote (Kim et al. 2019, Exp. 4)
   money:'$', price:3,               // one voting token in the story; in the group's app a digital card costs $2.99 and gives one token; rounded to $3 so that totals are whole dollars
   tokens:{small:4,large:40},           // median pre-vote token balance of small and large first-time voters (4 and 41)
@@ -252,7 +252,7 @@ const PAGES=[
   ${nextBtn()}`},
 
  {id:'members',need:['preferred_member'],html:()=>`
-  <h1>Imagine you are a fan of tripleS, a K-pop girl group.</h1>
+  <h1>Imagine you are a fan of a K-pop girl group.</h1>
   <div class="q">Which member do you like more?</div>
   <div class="members">${run.member_order.map(id=>memberTile(id,'clip')).join('')}</div>
   ${nextBtn()}`},
@@ -312,7 +312,7 @@ const PAGES=[
  // community activities with other fans (social engagement) (Dongwon, E1-E5; items changed by Bruce 2026-12-21)
  {id:'next1',grp:'next',need:['tokens_bought','tokens_planned'],html:()=>`
   <h1>Next week, fans vote again.</h1>
-  <p>Keep imagining you are a fan of tripleS. Next week's vote decides ${CONFIG.topic2}: ${mine(chosen())} or ${nm(other())}.</p>
+  <p>Keep imagining you are a fan of the group. Next week's vote decides ${CONFIG.topic2}: ${mine(chosen())} or ${nm(other())}.</p>
   <div class="box"><div class="big">You have ${left()} tokens now.</div>${tokens(run.tokens,run.tokens-left())}<div class="fine">${single()?'Dashed circles are used up. ':''}Each new token costs ${money(CONFIG.price)}.</div></div>
   ${slider('tokens_bought',"How many new tokens would you buy before next week's vote?",CONFIG.buyMax,'Answer as if you were paying with your own money.')}
   <div id="plan">${plan()}</div>
