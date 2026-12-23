@@ -104,6 +104,11 @@ h1+.q{margin-top:0}
 @media (max-width:480px){h1{font-size:21px}.sheet{padding:10px 2px 20px}.pct{grid-template-columns:repeat(11,minmax(0,1fr))}.pct .opt{font-size:11px}.pct .opt i{width:20px;height:20px}.ends{font-size:13px}}
 select.list:focus{outline:2px solid var(--accent);outline-offset:2px}
 
+.slide{max-width:520px;margin-top:10px;--x:0%}.slv{font-size:19px;font-weight:600;min-height:28px;text-align:center}.slide:not(.set) .slv{color:var(--muted);font-weight:400;font-size:16px}
+.slrow{display:flex;align-items:center;gap:20px}.slb{flex:none;width:40px;height:40px;border:1.5px solid #999;border-radius:50%;background:#fff;color:var(--ink);font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0;touch-action:manipulation}
+.slt{position:relative;flex:1;height:44px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.slt u{position:absolute;left:0;right:0;top:18px;height:8px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--x),#d5d9e2 var(--x))}
+.slt i{position:absolute;left:var(--x);top:9px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px #fff;display:none}.slide.set .slt i{display:block}
+.slt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.slt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}.slide .ends{margin:0 60px}
 </style>
 </head>
 <body>
@@ -127,20 +132,20 @@ select.list:focus{outline:2px solid var(--accent);outline-offset:2px}
 // single-use tokens, everyone casts 1 token. Study 2: stake x outcome x rights type (single-use vs reusable), everyone
 // casts half. Every vote is the participant's first vote. 12 cells, between subjects.
 const CONFIG={
-  version:'fan-voting-2026-12-23-v26',
+  version:'fan-voting-2026-12-23-v27',
   waitSeconds:5,                       // counting wait after the vote (Kim et al. 2019, Exp. 4)
   money:'$', price:3,               // one voting token in the story; in the group's app a digital card costs $2.99 and gives one token; rounded to $3 so that totals are whole dollars
   tokens:{small:4,large:40},           // median pre-vote token balance of small and large first-time voters (4 and 41)
   cast:{2:t=>t/2},                     // fixed rule: everyone casts half, 2 of 4 or 20 of 40 (Dongwon, comments 17 and 23); Study 1 (cast 1) dropped 2026-12-22
-  roundVoters:3600, roundTokens:18000, // median round in the sample: 3,616 voters casting 17,850 tokens
+  roundVoters:80, roundTokens:400,     // a small vote, so that 20 tokens are 5% and 2 are 0.5% of all tokens cast; largest voter in 103 real votes: median 6.2% (Bruce 2026-12-23)
   tally:{winner:54,loser:46},          // share of tokens in the first vote (same for every cell)
   buyMax:40,                           // new tokens before the next vote: list 0-40, each option with its price (Bruce 2026-12-11, comment 30)
   typicalCast:5,                       // "A typical fan casts about 5 tokens in a vote." (17,850 tokens / 3,616 voters; replaces the share line, Bruce 2026-12-11, comment 20)
   askSatisfaction:true,                // satisfaction with the company, 1-7 (item from Kim et al. 2019, Exp. 4, who use 1-10)
   pilot:false,                         // true (or ?pilot in the link) randomizes whether the outcomes page or the views page comes first (pilot of 100)
   members:{
-    seoyeon:{name:'Seoyeon',video:'media/seoyeon_20261223_eyes_5s.mp4',photo:'media/seoyeon_20261223_eyes.jpg'},
-    yooyeon:{name:'Yooyeon',video:'media/yooyeon_20261223_eyes_5s.mp4',photo:'media/yooyeon_20261223_eyes.jpg'}
+    seoyeon:{name:'Seoyeon',video:'media/seoyeon_20261223_even_5s.mp4',photo:'media/seoyeon_20261223_even.jpg'},
+    yooyeon:{name:'Yooyeon',video:'media/yooyeon_20261223_even_5s.mp4',photo:'media/yooyeon_20261223_even.jpg'}
   },
   topic1:'Who gives the solo performance at the next concert?',
   topic2:'who appears on the cover of the next single'
@@ -192,7 +197,7 @@ const rightsRule=()=>single()?'<b>A cast token is used up,</b> so you cannot cas
 
 // ---- Small builders ----
 // v19: every 1-7 scale also labels its midpoint, 4, as a benchmark (Bruce 2026-12-14, queue comment on p. 1)
-const MID={'Not at all|Very closely':'Moderately closely','About the same|Much more':'Somewhat more',
+const MID={'Much smaller|Much larger':'About the same','Not at all|Very closely':'Moderately closely','About the same|Much more':'Somewhat more',
   'Not at all|A great deal':'A moderate amount','Very unlikely|Very likely':'Neither likely nor unlikely',
   'Strongly disagree|Strongly agree':'Neither agree nor disagree','Not at all|Very':'Moderately'};
 const O=(v,l)=>`<button type="button" class="opt" data-v="${v}" aria-pressed="false"><i></i><span>${l}</span></button>`;
@@ -206,6 +211,12 @@ function choice(name,question,opts){
 function list(name,question,max,hint,label=i=>String(i),step=1,first='Choose a number'){
   return `<div class="q"><label for="${name}">${question}</label></div>${hint?`<p class="fine">${hint}</p>`:''}<select class="list" id="${name}" data-list="${name}"><option value="" selected disabled>${first}</option>${Array.from({length:max+1},(_,i)=>`<option value="${i*step}">${label(i)}</option>`).join('')}</select>${PRINT?`<p class="fine">Preview only, the list's options: ${[0,1,2].map(label).join(', ')}, ... , ${label(max)}.</p>`:''}`;
 }
+// Token counts on a line: no handle until the person clicks or drags (no starting value); - and + move by one
+const tk=i=>`${i} ${i===1?'token':'tokens'}`,SL={tokens_bought:i=>`${tk(i)} (${money(i*CONFIG.price)})`,tokens_planned:tk};
+function slider(name,question,max,hint){
+  const v=run.responses[name];
+  return `<div class="q"><label for="${name}">${question}</label></div>${hint?`<p class="fine">${hint}</p>`:''}<div class="slide${v===undefined?'':' set'}" data-slide="${name}" style="--x:${v===undefined?0:100*v/max}%"><div class="slv" aria-live="polite">${v===undefined?'Click or drag on the line':SL[name](v)}</div><div class="slrow"><button type="button" class="slb" data-d="-1" aria-label="One fewer">−</button><div class="slt"><u></u><i></i><input type="range" id="${name}" min="0" max="${max}" step="1" value="${v===undefined?0:v}"></div><button type="button" class="slb" data-d="1" aria-label="One more">+</button></div><div class="ends"><span>0</span><span>${max}</span></div></div>`;
+}
 function tokens(n,used=0){return `<div class="tokens${n>20?' many':''}" aria-label="${n} tokens">${Array.from({length:n},(_,i)=>`<span class="t${i<used?' used':''}"></span>`).join('')}</div>`;}
 function memberTile(id,mode){
   const m=CONFIG.members[id];
@@ -216,7 +227,7 @@ function memberTile(id,mode){
 // The tokens to cast appear once the person has chosen how many to buy; the list ends at the tokens they would then have
 function plan(){
   const n=run.responses.tokens_bought;if(n===undefined)return '';
-  return `<p class="total" style="margin:30px 0 -12px"><b>You would have ${n?`${left()} + ${n} = ${total()}`:left()} tokens.</b></p>`+list('tokens_planned',"In next week's vote, how many tokens do you plan to cast?",total(),'');
+  return `<p class="total" style="margin:30px 0 -12px"><b>You would have ${n?`${left()} + ${n} = ${total()}`:left()} tokens.</b></p>`+slider('tokens_planned',"In next week's vote, how many tokens do you plan to cast?",total(),'');
 }
 const oneMore=()=>{const n=run.responses.tokens_bought;return n?`After buying the ${n===1?'token':'tokens'} you just chose, how likely would you be to buy one more (${money(CONFIG.price)})?`:`You chose to buy no new tokens. How likely would you be to buy one (${money(CONFIG.price)})?`;};
 const nextBtn=(label='Next')=>`<button class="next" id="next" disabled>${label}</button><div class="err" id="err"></div>`;
@@ -233,6 +244,11 @@ const PAGES=[
  // Fandom, measured before the story and used only as a control (Dongwon, A2)
  {id:'about',need:['fandom'],html:()=>`
   ${scale('fandom','How closely do you follow K-pop groups?','Not at all','Very closely')}
+  ${nextBtn()}`},
+
+ // Attention check, unrelated to the study and before any condition is shown (Bruce, 2026-12-23); pass = 1
+ {id:'attention',grp:'about',need:['check_attention'],html:()=>`
+  ${scale('check_attention','People relax in many ways. Some like to cook, and others like to walk. This question checks that you are reading, so please choose 1 (Strongly disagree) even if you love cooking. How much do you agree that cooking is relaxing?','Strongly disagree','Strongly agree')}
   ${nextBtn()}`},
 
  {id:'members',need:['preferred_member'],html:()=>`
@@ -255,7 +271,7 @@ const PAGES=[
   <div class="box"><div class="big">You have ${run.tokens} tokens.</div><div class="fine">You bought them earlier.</div>${tokens(run.tokens)}</div>
   <div class="box"><div class="big">You cast ${cast()} of your ${run.tokens} tokens for ${nm(chosen())}.</div>
    <p style="margin:6px 0 0">${single()?`These ${cast()} will be used up. You will have ${left()} left for later votes.`:`These ${cast()} will stay in your balance. You will still have ${left()} for later votes.`}</p>
-   <p style="margin:6px 0 0">A typical fan casts about ${CONFIG.typicalCast} tokens in a vote. About ${fmt(CONFIG.roundVoters)} fans vote.</p></div>
+   <p style="margin:6px 0 0"><b>Your ${cast()} tokens are about ${100*cast()/CONFIG.roundTokens}% of all tokens cast in this vote.</b> A typical fan casts about ${CONFIG.typicalCast} tokens.</p></div>
   ${nextBtn(`Cast my ${cast()} tokens`)}`},
 
  // Before the outcome: mechanism items, then comprehension checks of the stake, tokens cast and rights type (Dongwon, F1 and G1).
@@ -266,15 +282,16 @@ const PAGES=[
     list('win_chance',`What do you think is the chance that ${nm(chosen())} wins this vote?`,10,'',i=>i*10+'%',10,'Choose a percentage'))}
   ${nextBtn()}`},
 
- {id:'before2',grp:'before',need:['influence_cast','influence_all'],html:()=>`
-  ${scale('influence_cast',`How much do you expect ${castThe().toLowerCase()} to change which member wins?`,'Not at all','A great deal')}
-  ${scale('influence_all',`If you had cast all ${run.tokens} tokens, how much would you expect them to change which member wins?`,'Not at all','A great deal')}
-  ${nextBtn()}`},
-
  {id:'before3',grp:'before',need:['check_tokens','check_cast','check_rights'],html:()=>`
   ${choice('check_tokens','Before this vote, how many tokens did you have?',[['0','0'],[String(CONFIG.tokens.small),String(CONFIG.tokens.small)],[String(CONFIG.tokens.large),String(CONFIG.tokens.large)],['unsure','Not sure']])}
   ${choice('check_cast','How many tokens did you cast in this vote?',[1,2,4,20,40].map(n=>[String(n),String(n)]).concat([['unsure','Not sure']]))}
   ${choice('check_rights','What happens to a token after it is cast?',(o=>run.first.rights==='used'?o:[o[1],o[0],o[2]])([['used','It is used up'],['stays','It stays in my balance'],['unsure','Not sure']]))}
+  ${nextBtn()}`},
+
+ {id:'before2',grp:'before',need:['voter_size','influence_cast','influence_all'],html:()=>`
+  ${scale('voter_size','Compared with a typical fan, how large a voter were you in this vote?','Much smaller','Much larger')}
+  ${scale('influence_cast',`How much do you expect ${castThe().toLowerCase()} to change which member wins?`,'Not at all','A great deal')}
+  ${scale('influence_all',`If you had cast all ${run.tokens} tokens, how much would you expect them to change which member wins?`,'Not at all','A great deal')}
   ${nextBtn()}`},
 
  {id:'result',need:[],html:()=>`
@@ -297,7 +314,7 @@ const PAGES=[
   <h1>Next week, fans vote again.</h1>
   <p>Keep imagining you are a fan of tripleS. Next week's vote decides ${CONFIG.topic2}: ${mine(chosen())} or ${nm(other())}.</p>
   <div class="box"><div class="big">You have ${left()} tokens now.</div>${tokens(run.tokens,run.tokens-left())}<div class="fine">${single()?'Dashed circles are used up. ':''}Each new token costs ${money(CONFIG.price)}.</div></div>
-  ${list('tokens_bought',"How many new tokens would you buy before next week's vote?",CONFIG.buyMax,'Answer as if you were paying with your own money.',i=>`${i} ${i===1?'token':'tokens'} (${money(i*CONFIG.price)})`)}
+  ${slider('tokens_bought',"How many new tokens would you buy before next week's vote?",CONFIG.buyMax,'Answer as if you were paying with your own money.')}
   <div id="plan">${plan()}</div>
   ${lastBtn('next1')}`},
 
@@ -364,12 +381,23 @@ function wire(P){
     const v=b.dataset.v;run.responses[g.dataset.name]=/^\d+$/.test(v)?Number(v):v;upd();}));
   const lists=()=>app.querySelectorAll('select[data-list]').forEach(s=>s.onchange=()=>{
     const r=run.responses;r[s.dataset.list]=s.value===''?undefined:Number(s.value);
-    if(s.dataset.list==='tokens_bought'){
-      if(r.tokens_planned>total())r.tokens_planned=undefined;      // fewer new tokens than before: a plan above the new total is asked again
-      $('#plan').innerHTML=plan();if(r.tokens_planned!==undefined)$('#tokens_planned').value=String(r.tokens_planned);lists();
-    }
     upd();});
   lists();
+  const slides=()=>app.querySelectorAll('[data-slide]').forEach(d=>{
+    const k=d.dataset.slide,inp=d.querySelector('input'),t=d.querySelector('.slt'),max=Number(inp.max),r=run.responses;let on=false;
+    const draw=v=>{d.classList.toggle('set',v!==undefined);inp.value=v||0;d.style.setProperty('--x',100*(v||0)/max+'%');d.querySelector('.slv').textContent=v===undefined?'Click or drag on the line':SL[k](v);};
+    const at=e=>{const b=t.getBoundingClientRect();return Math.round(Math.min(1,Math.max(0,(e.clientX-b.left)/b.width))*max);};
+    const save=v=>{draw(v);r[k]=v;
+      if(k==='tokens_bought'){if(r.tokens_planned>total())r.tokens_planned=undefined;$('#plan').innerHTML=plan();slides();}   // fewer new tokens than before: a plan above the new total is asked again
+      upd();};
+    t.onpointerdown=e=>{on=true;try{t.setPointerCapture(e.pointerId);}catch(x){}draw(at(e));};
+    t.onpointermove=e=>{if(on)draw(at(e));};
+    t.onpointerup=e=>{if(on){on=false;save(at(e));inp.focus({preventScroll:true});}};
+    t.onpointercancel=()=>{if(on){on=false;draw(r[k]);}};      // the finger was scrolling the page: keep the earlier answer
+    d.querySelectorAll('.slb').forEach(b=>b.onclick=()=>save(Math.min(max,Math.max(0,(r[k]===undefined?0:r[k])+Number(b.dataset.d)))));
+    inp.oninput=()=>save(Number(inp.value));
+  });
+  slides();
   app.querySelectorAll('.member[data-member]').forEach(b=>{
     b.onclick=()=>{app.querySelectorAll('.member[data-member]').forEach(x=>{x.setAttribute('aria-pressed',x===b);});run.responses.preferred_member=b.dataset.member;upd();};
     const v=b.querySelector('video'),id=b.dataset.member;run.clips[id]=run.clips[id]||{played:false,ended:false};
@@ -378,7 +406,7 @@ function wire(P){
   });
   if(btn)btn.onclick=()=>{if(!ready(P))return;run.pages.push({page:P.grp||P.id,done_at:new Date().toISOString()});page++;
     if(seq()[page].id==='end'){run.completed_at=new Date().toISOString();run.tokens_left=left();}
-    if(P.id==='before3')countThen(render);else render();};
+    if(P.id==='before2')countThen(render);else render();};
   if(REVIEW){
     const go=$('#rvgo');if(go)go.onclick=restartFromReview;
     const dl=$('#dl');if(dl)dl.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(run,null,2)],{type:'application/json'}));a.download=`fan_voting_${run.cell}.json`;a.click();};
@@ -395,7 +423,7 @@ function renderPrint(){
     const c=CELLS.find(x=>cellId(x)===id);if(!c)return;
     newRun(c);run.member_order=['seoyeon','yooyeon'];run.responses.preferred_member='seoyeon';run.responses.tokens_bought=3;Object.keys(PAIRS).forEach(x=>{run.first[x]=PAIRS[x][0];});
     let pages=seq().slice(0,k===0?counted()+1:counted());
-    if(k>0)pages=pages.filter(P=>!['welcome','about','check','views1','views2','next2','before2'].includes(P.id)&&!(['members','rules'].includes(P.id)&&shownRights.has(run.rights)));
+    if(k>0)pages=pages.filter(P=>!['welcome','about','attention','check','views1','views2','next2','before2'].includes(P.id)&&!(['members','rules'].includes(P.id)&&shownRights.has(run.rights)));
     shownRights.add(run.rights);
     html+=`<div class="cellhead">Path ${k+1}: ${id} (Study ${run.study}, ${run.tokens} tokens, casts ${cast()}, ${run.outcome}, ${single()?'single-use':'reusable'} tokens)</div>`;
     pages.forEach(P=>{html+=`<section class="sheet" data-page="${P.id}">${P.html()}</section>`;});
