@@ -21,12 +21,4 @@
 # Delete an entry once the talk has happened. Anything listed here is
 # presented as upcoming, so past talks should be moved to the News section.
 
-- month: Dec
-  day: "16–18"
-  year: 2026
-  venue: Workshop on Information Systems and Economics (WISE)
-  title: "From Substitution to Augmentation: How Generative AI Changes Temporal Coordination in Distributed Teams"
-  paper: substitution-to-augmentation
-  short: From Substitution to Augmentation
-  place: Lisbon, Portugal
-  kind: workshop
+[]
