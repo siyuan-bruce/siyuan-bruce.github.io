@@ -789,6 +789,25 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
 </div>
 {% endif %}
 
+<!-- 2026-12-26 (Bruce): News is back with one item, in the style of the talk rows; the older entries below stay hidden. -->
+<h2 class="talks-heading">News</h2>
+<div class="talks-grid">
+  <div class="talk-card kind-conference">
+    <div class="talk-date">
+      <span class="talk-month">Dec</span>
+      <span class="talk-year">2026</span>
+    </div>
+    <div class="talk-body">
+      <div class="talk-venue-row">
+        <span class="talk-venue">Inaugural Polymarket Fellow</span>
+      </div>
+      <div class="talk-meta">
+        <span>Polymarket Institute and Carnegie Mellon University</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- 2026-11-24 (Bruce): Curriculum Vitae section dropped; it duplicated the CV link in the top bar. -->
 
 <h2 class="news-heading">News</h2>
