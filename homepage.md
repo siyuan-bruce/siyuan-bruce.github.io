@@ -705,19 +705,19 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
 
 <!-- 2026-12-04 (Bruce): one deep navy band. The photo fills the right of the band, fades into the navy and still opens
      the gallery. Desktop photos are large crops (hero-*.webp; the ICIS and Monterey crops put the subject right of centre; Monterey
-     added 2026-12-04, Bruce: "add the photo from San Francsico trip", "this one"; the Fintechstic mentoring photo the same day, "include this photo as well",
+     added 2026-12-04, Bruce: "add the photo from San Francsico trip", "this one"; opening photo since 2026-12-25, Bruce: "landing page photo, please use the second one"; the Fintechstic mentoring photo the same day, "include this photo as well",
      shown at object-position 50% 8% so wide screens keep his head; the WISE 2026 talk added 2026-12-22, Bruce: "add it to homepage as well", and reframed 2026-12-23, "mine look too big": the portrait photo
      fills only the right 70% of its canvas and fades into the navy, so he is about as large as in the ICIS slide; the phone crop has the same framing, "do the same for phones"); phones use
      the 3:2 "-wide" crops. All in assets/images/home without metadata. -->
 <section class="home-hero" aria-label="Profile">
   <a class="home-hero-photos" href="/gallery.html" title="More photos" aria-label="View photo gallery">
-    <picture><source media="(max-width: 600px)" srcset="/assets/images/home/sf-talk-wide.webp" width="960" height="640" /><img class="on" src="/assets/images/home/hero-sf.webp" width="1600" height="1066" alt="Bruce (Siyuan) Jin presenting at the Wharton AI Conference in San Francisco" fetchpriority="high" decoding="async" data-cap="Wharton AI Conference, San Francisco, 2026" /></picture>
-    <picture><source media="(max-width: 600px)" srcset="/assets/images/home/monterey-wide.webp" width="960" height="640" /><img src="/assets/images/home/hero-monterey.webp" width="1400" height="933" alt="Bruce (Siyuan) Jin on the Monterey coast, California" decoding="async" data-cap="Monterey coast, California, 2026" /></picture>
+    <picture><source media="(max-width: 600px)" srcset="/assets/images/home/monterey-wide.webp" width="960" height="640" /><img class="on" src="/assets/images/home/hero-monterey.webp" width="1400" height="933" alt="Bruce (Siyuan) Jin on the Monterey coast, California" fetchpriority="high" decoding="async" data-cap="Monterey coast, California, 2026" /></picture>
+    <picture><source media="(max-width: 600px)" srcset="/assets/images/home/sf-talk-wide.webp" width="960" height="640" /><img src="/assets/images/home/hero-sf.webp" width="1600" height="1066" alt="Bruce (Siyuan) Jin presenting at the Wharton AI Conference in San Francisco" decoding="async" data-cap="Wharton AI Conference, San Francisco, 2026" /></picture>
     <picture><source media="(max-width: 600px)" srcset="/assets/images/home/wise-wide.webp" width="1200" height="800" /><img src="/assets/images/home/hero-wise.webp" width="1600" height="1066" style="object-position: 100% 50%" alt="Bruce (Siyuan) Jin presenting at WISE 2026 in Lisbon" decoding="async" data-cap="WISE, Lisbon, 2026" /></picture>
     <picture><source media="(max-width: 600px)" srcset="/assets/images/home/icis-2024-wide.webp" width="960" height="640" /><img src="/assets/images/home/hero-icis.webp" width="827" height="534" alt="At ICIS 2024 in Bangkok" decoding="async" data-cap="ICIS 2024, Bangkok" /></picture>
     <picture><source media="(max-width: 600px)" srcset="/assets/images/home/mentor-wide.webp" width="960" height="640" /><img src="/assets/images/home/hero-mentor.webp" width="1500" height="1000" style="object-position: 50% 8%" alt="Bruce (Siyuan) Jin mentoring students at the HKUST Fintechstic Competition" decoding="async" data-cap="Mentoring at the HKUST Fintechstic Competition, 2022" /></picture>
   </a>
-  <p class="home-hero-cap" aria-hidden="true">Wharton AI Conference, San Francisco, 2026</p>
+  <p class="home-hero-cap" aria-hidden="true">Monterey coast, California, 2026</p>
   <div class="home-hero-inner">
     <div class="home-hero-text">
       <h1 class="home-hero-name">Bruce (Siyuan) Jin<span class="home-hero-cn">金思远</span></h1>
