@@ -118,9 +118,10 @@ key: page-research
             <a href="/paper/From_Mining_to_Meaning_video.mp4">Download the video</a>
           </video>
         </details>
+        <!-- 2026-12-25 (Bruce): published papers show the abstract and keywords as published -->
         <details class="abstract"><summary>Abstract</summary>
-          <p>We study how environmental concerns shape the value of blockchain infrastructure. After Tesla suspended Bitcoin payments over sustainability concerns, token values fell, especially for energy-intensive proof-of-work platforms. Investors also valued environmental disclosures more positively, and platforms increased those disclosures. Consistent with nonpecuniary preference theory, the findings show how investor awareness can influence decentralized infrastructure through token markets.</p>
-          <p class="kw"><strong>Keywords:</strong> blockchain infrastructure, sustainability, nonpecuniary preference</p>
+          <p>Environmental sustainability is a critical concern in information technology infrastructure governance, yet its implications for blockchain infrastructure platforms (BIPs), such as Bitcoin, largely fall outside the regulatory mechanisms that govern centralized firms. This study exploits Tesla&rsquo;s suspension of Bitcoin payments due to its negative environmental impact as a shock to investor awareness of BIPs&rsquo; environmental impacts. Consistent with nonpecuniary preference theory in behavioral finance, we find that BIPs, especially energy-intensive proof-of-work-based platforms, experience losses in token valuations following the suspension. We further find that, after the suspension, investors value environmental disclosures more positively, and BIPs substantially increase environmental disclosures. Our findings highlight investor awareness as a market-based governance mechanism for mitigating blockchain infrastructures&rsquo; environmental impacts.</p>
+          <p class="kw"><strong>Keywords:</strong> blockchain platforms, infrastructure platforms, environmental sustainability, IT infrastructure, investor awareness, nonpecuniary preferences, environmental disclosure</p>
         </details>
         <details><summary>4 talks</summary>
           <ul class="bullets">
@@ -216,6 +217,11 @@ key: page-research
       <div class="actions">
         <a href="https://doi.org/10.1145/3838724">Paper</a>
         <a href="https://iems.ust.hk/publications/thought-leadership-briefs/extensional-knowledge-representation-for-quantum-monte-carlo-analysis-a-design-science-approach">HKUST IEMS brief</a>
+        <!-- 2026-12-25 (Bruce): abstract and keywords as published, like the JMIS entry -->
+        <details class="abstract"><summary>Abstract</summary>
+          <p>Quantum computing may transform socio-economic systems, yet firms struggle to evaluate its value because quantum and classical computing follow different computational paradigms. Using a design science approach grounded in exaptation, we show how extensional representation encoding can support evaluation. Drawing on extensional representation theory, we distinguish intensional representations by computational paradigm (classical vs. quantum) and knowledge accessibility (common vs. contextual), develop a two-by-two encoding framework, and find, based on qualitative evidence, that encoding classical, contextual algorithms into extensional representations does the most to reduce the cognitive barriers decision-makers face in evaluation. Because this path requires translating classical instruction sequences into quantum algorithms, we develop and operationalize an extensional encoding artifact for quantum Monte Carlo. We validate the artifact&rsquo;s encoding accuracy and representation clarity through mathematical proofs and empirical demonstrations. Overall, the study offers actionable guidance for evaluating emerging technologies using extensional representation encoding.</p>
+          <p class="kw"><strong>Keywords:</strong> emerging technology evaluation, design science, extensional representation, quantum IT</p>
+        </details>
       </div>
     </div>
   </li>
