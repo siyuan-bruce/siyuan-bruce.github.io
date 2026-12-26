@@ -103,7 +103,7 @@ key: page-is_reading_group
 
 <h3 class="sec" id="faculty">Faculty discussants</h3>
 <p class="sec-q">The group offers no payment, so we are grateful to the faculty who joined us.</p>
-<div class="row person"><img class="face" src="poster/thumbs/prof_xinli24.jpg" alt="Prof. Xin Li" loading="lazy"><span class="name">Prof. Xin Li <span class="inst">(City University of Hong Kong)</span></span></div>
+<div class="row person"><img class="face" src="poster/thumbs/prof_xinli24.jpg" alt="Prof. Xin Li" loading="lazy"><span class="name">Prof. Xin Li <span class="inst">(Hong Kong Polytechnic University)</span></span></div>
 <div class="row person"><img class="face" src="poster/thumbs/prof_hongchang.jpg" alt="Prof. Hongchang Wang" loading="lazy"><span class="name">Prof. Hongchang Wang <span class="inst">(University of Texas at Dallas)</span></span></div>
 <div class="row person"><img class="face" src="poster/thumbs/prof_xinyu.jpg" alt="Prof. Xinyu Fu" loading="lazy"><span class="name">Prof. Xinyu Fu <span class="inst">(Georgia State University)</span></span></div>
 
