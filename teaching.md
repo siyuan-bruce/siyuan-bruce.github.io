@@ -50,9 +50,9 @@ key: page-teaching
   <div class="meta">HKUST &middot; DBA &middot; 6&nbsp;students &middot; 2&nbsp;credits</div>
   <details><summary>Description</summary><p class="more">This course explores the transformative role of artificial intelligence (AI) in the business landscape. Designed for DBA students, it covers key AI concepts, technologies, and applications relevant to various industries. Students will learn how to leverage AI tools for decision-making, improve operational efficiency, enhance customer experiences, and drive innovation. The curriculum includes topics such as machine learning, natural language processing, data analytics, and ethical considerations in AI deployment. By the end of the course, students will gain an understanding of AI and identify related business issues that could become a potential topic of their thesis research.</p></details>
 </div></div>
-<div class="row"><span class="key">2023&ndash;2025</span><div>
+<div class="row"><span class="key">2023&ndash;2025<br>4&nbsp;terms</span><div>
   <div class="title">Coding for Business (ISOM 2020)</div>
-  <div class="meta">HKUST &middot; 4&nbsp;terms &middot; 60&nbsp;students &middot; 24&nbsp;hours &middot; Student rating <b>4.16/5</b> teaching, <b>4.29/5</b> lab <span style="white-space:nowrap">(ISOM average 3.9)</span></div>
+  <div class="meta">HKUST &middot; 60&nbsp;students &middot; 24&nbsp;hours &middot; Student rating <b>4.16/5</b> teaching, <b>4.29/5</b> lab <span style="white-space:nowrap">(ISOM average 3.9)</span></div>
   <details><summary>Terms and instructors</summary><p class="more">Spring 2023 and Fall 2023 with Weiyin Hong; Spring 2024 with Jianqing Chen; Fall 2025 with Hong Xu and Bufan Sun. Ratings are from Spring 2023.</p></details>
 </div></div>
 <div class="row"><span class="key">Spring 2021</span><div>
