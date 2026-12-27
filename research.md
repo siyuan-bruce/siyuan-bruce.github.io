@@ -193,11 +193,11 @@ key: page-research
         <a href="/paper/Widget_Introduction.pdf">Introduction</a>
         <details><summary>4 talks</summary>
           <ul class="bullets">
-            <!-- 2026-12-14 (Bruce): Haiting Lin presented at CIST; co-authors also presented at the MISQ PDW and the ISS ISR PDW; the CV marks all three with * -->
+            <!-- 2026-12-14 (Bruce): Haiting Lin presented at CIST; co-authors also presented at the MISQ PDW (Haiting Lin) and the ISS ISR PDW (Jinan Lin), named 2026-12-28; the CV marks all three with * -->
             <li>CIST 2026, San Francisco (presented by Haiting Lin)</li>
-            <li>2026 MISQ Virtual PDW (presented by a co-author)</li>
+            <li>2026 MISQ Virtual PDW (presented by Haiting Lin)</li>
             <li>2026 CNAIS ISR Paper Development Workshop (UNNC)</li>
-            <li><a href="https://cist2026.github.io/iss-events/">2026 INFORMS ISS ISR Paper Development Workshop for Early Career Scholar</a> (presented by a co-author)</li>
+            <li><a href="https://cist2026.github.io/iss-events/">2026 INFORMS ISS ISR Paper Development Workshop for Early Career Scholar</a> (presented by Jinan Lin)</li>
           </ul>
         </details>
       </div>
