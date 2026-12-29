@@ -212,14 +212,15 @@ permalink: /policy.html
 <div class="entry">
   <div class="kicker">Hong Kong Economic Times &middot; Column</div>
   <div class="paper-title">Hong Kong Tourism Strategy</div>
-  <div class="meta">13 columns in 經濟日報 since November 2025 &middot; <a href="https://service.hket.com/search/result?dis=basic&amp;keyword=%E9%87%91%E6%80%9D%E9%81%A0">All columns</a></div>
+  <div class="meta">14 columns in 經濟日報 since November 2025 &middot; <a href="https://service.hket.com/search/result?dis=basic&amp;keyword=%E9%87%91%E6%80%9D%E9%81%A0">All columns</a></div>
   <ul style="margin-top:8px">
+      <li class="row"><span class="key">Dec 2026</span><a class="name" href="https://paper.hket.com/article/4246605">AI格價重塑旅遊 消費兩極怎應變</a></li>
       <li class="row"><span class="key">Nov 2026</span><a class="name" href="https://paper.hket.com/article/4220689/">快速通關重塑旅業 「一程多站」吸國際客</a></li>
       <li class="row"><span class="key">Oct 2026</span><a class="name" href="https://paper.hket.com/article/4206236">文體旅深度協同 吸客求量更重質</a></li>
-      <li class="row"><span class="key">Aug 2026</span><a class="name" href="https://paper.hket.com/article/4184102/">會展+盛事雙引擎 港添旅遊磁吸力</a></li>
   </ul>
-  <details class="folded"><summary>Earlier columns (10)</summary>
+  <details class="folded"><summary>Earlier columns (11)</summary>
     <ul>
+      <li class="row"><span class="key">Aug 2026</span><a class="name" href="https://paper.hket.com/article/4184102/">會展+盛事雙引擎 港添旅遊磁吸力</a></li>
       <li class="row"><span class="key">Aug 2026</span><a class="name" href="https://paper.hket.com/article/4169713">夏日盛會吸旅客 暑期消費存變數</a></li>
       <li class="row"><span class="key">Jun 2026</span><a class="name" href="https://paper.hket.com/article/4149054">端午暑假遊興濃 港迎入境客高峰</a></li>
       <li class="row"><span class="key">May 2026</span><a class="name" href="https://paper.hket.com/article/4132723/">「友善香港」廣傳 提升體驗吸客</a></li>
