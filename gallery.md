@@ -44,6 +44,8 @@ permalink: /gallery.html
   .g-title { margin-top: 12px; font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--ink); }
   .g-date + .g-title { margin-top: 2px; }
   .g-text { margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink2); }
+  /* 2026-12-31 (Bruce): "prepare a 2027 tag in the website to signal the story will go on". */
+  .g-note { margin: 0; font-size: 15px; font-style: italic; }
   @media (max-width: 600px) {
     .g-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .g-span .g-media, .g-media { aspect-ratio: auto; grid-template-rows: none; }
@@ -58,6 +60,8 @@ permalink: /gallery.html
 <p class="lead g-lead">Conferences, workshops and time with colleagues since 2018.</p>
 {% for sec in site.data.gallery %}
 <h3 class="sec{% if forloop.first %} first{% endif %}">{{ sec.heading }}</h3>
+{% if sec.note %}<p class="g-text g-note">{{ sec.note }}</p>{% endif %}
+{% if sec.events.size > 0 %}
 <div class="g-grid">
 {% for ev in sec.events %}
 {% assign shown = ev.photos | slice: 0, 5 %}
@@ -75,6 +79,7 @@ permalink: /gallery.html
 </article>
 {% endfor %}
 </div>
+{% endif %}
 {% endfor %}
 
 </div>
