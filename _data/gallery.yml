@@ -21,6 +21,28 @@
           file: 2026_Jeronimos_friends.jpg
           caption: "With friends at the Jerónimos Monastery during the conference trip."
           pos: "center 38%"
+    - title: "ICIS 2026 Doctoral Consortium, Lisbon, Portugal"
+      date: "2026"
+      text: >-
+        At the ICIS 2026 Doctoral Consortium with my Group 4 mentors, Professors Ioanna Constantiou and Saji K Mathew,
+        and my peers. Our group won the Best Skit Award.
+      photos:
+        - id: 2026-icis-dc-group
+          file: 2026_ICIS_DC_group.jpg
+          caption: "Group 4 with our mentors at the ICIS 2026 Doctoral Consortium."
+          pos: "64% center"
+        - id: 2026-icis-dc-best-skit
+          file: 2026_ICIS_DC_best_skit_award_card.jpg
+          caption: "Our group's Best Skit Award at the ICIS 2026 Doctoral Consortium."
+    - title: "ISPOC 2026, Online"
+      date: "2026"
+      text: >-
+        Presenting my job market paper at ISPOC (IS Student Presentations Over the Cloud), an online seminar series
+        for IS PhD students.
+      photos:
+        - id: 2026-ispoc-talk
+          file: 2026_ISPOC_talk.png
+          caption: "Poster for my ISPOC 2026 job market paper talk, November 5, 2026."
     - title: "Wharton AI Conference, San Francisco, USA"
       date: "2026"
       text: >-
@@ -38,20 +60,18 @@
         - id: 2026-wharton-ai-monterey-friends
           file: 2026_Wharton_AI_Monterey_friends.jpg
           caption: "With friends on the Monterey coast."
-        - id: 2026-monterey-rocks
-          file: 2026_Monterey_rocks.jpg
-          caption: "Rocks at Pacific Grove on the Monterey coast."
-        - id: 2026-monterey-cypress
-          file: 2026_Monterey_cypress.jpg
-          caption: "A cypress on the Pacific Grove shore."
     - title: "Temple University, Philadelphia, USA"
       date: "2026"
       text: >-
         Professor Dongwon Lee presents our paper, "When K-Pop Meets Blockchain: Consumer Engagement Through
-        Voting in DAOs," at a seminar.
+        Voting in DAOs," at a seminar, and we meet in Philadelphia to work on our research.
       photos:
         - id: 2026-temple-seminar
           file: 2026_Temple_seminar.jpg
+          caption: "Professor Dongwon Lee presents our paper at a Temple University seminar."
+        - id: 2026-philadelphia-dongwon
+          file: 2026_Philadelphia_Dongwon.jpg
+          caption: "Research meeting with Professor Dongwon Lee in Philadelphia."
     - title: "Wharton Visit, Philadelphia, USA"
       date: "2026"
       text: "Dinner with colleagues during my visit to the Wharton School."
@@ -78,7 +98,7 @@
           file: 2025CISTGroupPhotoUST.jpg
           caption: "Professor Kai-Lung Hui and Professor Yanzhen Chen received award."
         - id: 2025-cist-national-park
-          file: 2025CISTGroupNationalPark.jpg
+          file: 2025CISTGroupNationalPark_4photos.jpg
           caption: "Winry, Yunxin, and I self-drive to the Great Smoky Mountains National Park in Tennessee."
     - title: "SCECR 2025, Paphos, Cyprus"
       date: "2025"
