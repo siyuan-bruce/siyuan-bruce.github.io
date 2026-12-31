@@ -744,10 +744,11 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
 
 <div class="profile-text">
     <!-- 2026-11-15 (Bruce): "make this part more concise". -->
+    <!-- 2026-12-31 (Bruce): "no need to mention advisors"; both names left the first sentence. -->
     <!-- 2026-12-10 (Bruce): "no need to mention `and two papers are in revision at Information Systems Research.` in the homepage". -->
     <!-- 2026-12-10 (Bruce): the blockchain clause follows the Research page question ("how blockchain's unique features change user behavior"). -->
     <p>
-      <strong>Bruce (Siyuan) Jin (金思远)</strong> is a PhD candidate in Information Systems at HKUST Business School, advised by <a href="https://isom.hkust.edu.hk/faculty-and-staff/directory/kytam">Kar Yan Tam</a>, and a visiting scholar at the Wharton School with <a href="https://oid.wharton.upenn.edu/profile/wulynn/">Lynn Wu</a> through December 2026. <strong>He is on the 2026&ndash;2027 job market.</strong>
+      <strong>Bruce (Siyuan) Jin (金思远)</strong> is a PhD candidate in Information Systems at HKUST Business School and a visiting scholar at the Wharton School through December 2026. <strong>He is on the 2026&ndash;2027 job market.</strong>
     </p>
     <p>
       His research asks how blockchain&rsquo;s unique features change user behavior and how generative AI reshapes the organization of expertise inside firms. His work appears in the <em>Journal of Management Information Systems</em> (JMIS, FT50).
