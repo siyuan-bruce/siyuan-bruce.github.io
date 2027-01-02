@@ -260,6 +260,21 @@ key: page-research
 <div class="row"><span class="key">2024</span><div><div class="title">Transaction Security for Multi-Tier Transaction Networks</div><div class="authors"><strong>Siyuan Jin</strong>, Yong Xia</div><div class="venue">International application <a href="https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2024007527">WO 2024/007527 A1</a></div></div></div>
 </details>
 
+<!-- 2027-01-02 (Bruce): "for the grant, make them as table like presentation", amounts in their own column; "could be seperate section". -->
+<h3 class="sec" id="grants">Grants &amp; Fellowships</h3>
+
+<table class="grants">
+<thead><tr><th scope="col">Year</th><th scope="col">Grant</th><th scope="col" class="amt">Amount</th></tr></thead>
+<tbody>
+<tr><td class="key">2026</td><td class="name">Polymarket Institute and Carnegie Mellon University, Inaugural Fellow</td><td class="amt">USD 10,000</td></tr>
+<tr><td class="key">2026</td><td class="name">HKUST Global Research Award <span class="note">Wharton visit</span></td><td class="amt"></td></tr>
+<tr><td class="key">2025</td><td class="name">NSFC Young Student Basic Research Program <span class="note">PI</span></td><td class="amt">RMB 300,000</td></tr>
+<tr><td class="key">2025</td><td class="name">HKUST Young Scientist PhD Program Award</td><td class="amt">HKD 30,000</td></tr>
+<tr><td class="key">2024</td><td class="name">Hong Kong PhD Fellowship</td><td class="amt"></td></tr>
+<tr><td class="key">2022</td><td class="name">HKUST Postgraduate Studentship</td><td class="amt"></td></tr>
+</tbody>
+</table>
+
 <h3 class="sec" id="awards">Awards &amp; Honors</h3>
 
 <!-- 2026-11-22 (Bruce): the three doctoral consortia as separate rows, first in this section -->
@@ -273,14 +288,6 @@ key: page-research
 <!-- 2026-11-22 (Bruce): GLOSITH Best Paper Award shown only on the Policy page (Hong Kong Tourism), since that paper is not on this page. -->
 <div class="row"><span class="key">2025</span><span class="name strong">ICIS Best Reviewer Award</span></div>
 <div class="row"><span class="key">2024, 2025</span><span class="name strong">ICIS Best Short Paper Nominee <span class="note">two papers</span></span></div>
-
-<p class="label">Grants and fellowships</p>
-<div class="row"><span class="key">2026</span><span class="name">Polymarket Institute and Carnegie Mellon University, Inaugural Fellow <span class="note">USD 10,000</span></span></div>
-<div class="row"><span class="key">2026</span><span class="name">HKUST Global Research Award <span class="note">Wharton visit</span></span></div>
-<div class="row"><span class="key">2025</span><span class="name">NSFC Young Student Basic Research Program <span class="note">PI, RMB 300,000</span></span></div>
-<div class="row"><span class="key">2025</span><span class="name">HKUST Young Scientist PhD Program Award <span class="note">HKD 30,000</span></span></div>
-<div class="row"><span class="key">2024</span><span class="name">Hong Kong PhD Fellowship</span></div>
-<div class="row"><span class="key">2022</span><span class="name">HKUST Postgraduate Studentship</span></div>
 
 <details class="folded"><summary>Before the PhD (5)</summary>
 <div class="row"><span class="key">2021</span><span class="name"><a href="https://www.mas.gov.sg/news/media-releases/2021/mas-announces-15-finalists-for-the-global-cbdc-challenge" target="_blank" rel="noopener noreferrer">MAS Global CBDC Challenge</a> Finalist <span class="note">top 5%</span></span></div>
