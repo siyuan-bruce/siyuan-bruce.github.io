@@ -260,19 +260,19 @@ key: page-research
 <div class="row"><span class="key">2024</span><div><div class="title">Transaction Security for Multi-Tier Transaction Networks</div><div class="authors"><strong>Siyuan Jin</strong>, Yong Xia</div><div class="venue">International application <a href="https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2024007527">WO 2024/007527 A1</a></div></div></div>
 </details>
 
-{% comment %} 2027-01-02 (Bruce): "for the grant, make them as table like presentation", amounts in their own column; "could be seperate section"; "sort, list grant first": grants, then fellowships, newest first in each. {% endcomment %}
+{% comment %} 2027-01-02 (Bruce): "for the grant, make them as table like presentation", amounts in their own column; "could be seperate section"; "sort, list grant first": grants, then fellowships, newest first in each; "move Polymarket to the grants", as in the CV. {% endcomment %}
 <h3 class="sec" id="grants">Grants &amp; Fellowships</h3>
 
 <table class="grants">
 <thead><tr><th scope="col">Year</th><th scope="col">Grants</th><th scope="col" class="amt">Amount</th></tr></thead>
 <tbody>
 <tr><td class="key">2026&ndash;2027</td><td class="name">NSFC Young Student Basic Research Program <span class="note">PI</span></td><td class="amt">RMB 300,000</td></tr>
+<tr><td class="key">2026</td><td class="name">Polymarket Institute and Carnegie Mellon University, Inaugural Fellow</td><td class="amt">USD 10,000</td></tr>
 <tr><td class="key">2026</td><td class="name">HKUST Global Research Award <span class="note">Wharton visit</span></td><td class="amt"></td></tr>
 <tr><td class="key">2025</td><td class="name">HKUST Young Scientist PhD Program Award</td><td class="amt">HKD 30,000</td></tr>
 </tbody>
 <tbody>
 <tr><th></th><th scope="rowgroup">Fellowships</th><th></th></tr>
-<tr><td class="key">2026</td><td class="name">Polymarket Institute and Carnegie Mellon University, Inaugural Fellow</td><td class="amt">USD 10,000</td></tr>
 <tr><td class="key">2024</td><td class="name">Hong Kong PhD Fellowship</td><td class="amt"></td></tr>
 <tr><td class="key">2022</td><td class="name">HKUST Postgraduate Studentship</td><td class="amt"></td></tr>
 </tbody>
