@@ -112,6 +112,7 @@
 .sp table.grants th {
   padding: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3);
 }
+.sp table.grants tbody th { padding-top: 26px; }
 .sp table.grants tr > :first-child { width: 116px; white-space: nowrap; }
 .sp table.grants tr > .amt { padding-left: 16px; text-align: right; white-space: nowrap; }
 .sp table.grants td.amt { font-size: 15px; font-variant-numeric: tabular-nums; }
