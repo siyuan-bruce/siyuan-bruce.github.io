@@ -744,10 +744,10 @@ description: "Information Systems PhD candidate at HKUST Business School and vis
 
 <div class="profile-text">
     <!-- 2026-11-15 (Bruce): "make this part more concise". -->
-    <!-- 2026-12-31 (Bruce): "no need to mention advisors"; both names left the first sentence. -->
-    <!-- 2027-01-02 (Bruce): the sentence "He is on the 2026-2027 job market." dropped. -->
-    <!-- 2026-12-10 (Bruce): "no need to mention `and two papers are in revision at Information Systems Research.` in the homepage". -->
-    <!-- 2026-12-10 (Bruce): the blockchain clause follows the Research page question ("how blockchain's unique features change user behavior"). -->
+    {% comment %} 2026-12-31 (Bruce): "no need to mention advisors"; both names left the first sentence. {% endcomment %}
+    {% comment %} 2027-01-02 (Bruce): the sentence "He is on the 2026-2027 job market." dropped. {% endcomment %}
+    {% comment %} 2026-12-10 (Bruce): "no need to mention `and two papers are in revision at Information Systems Research.` in the homepage". {% endcomment %}
+    {% comment %} 2026-12-10 (Bruce): the blockchain clause follows the Research page question ("how blockchain's unique features change user behavior"). {% endcomment %}
     <p>
       <strong>Bruce (Siyuan) Jin (金思远)</strong> is a PhD candidate in Information Systems at HKUST Business School and a visiting scholar at the Wharton School through December 2026.
     </p>
