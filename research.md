@@ -266,9 +266,9 @@ key: page-research
 <table class="grants">
 <thead><tr><th scope="col">Year</th><th scope="col">Grant</th><th scope="col" class="amt">Amount</th></tr></thead>
 <tbody>
+<tr><td class="key">2026&ndash;2027</td><td class="name">NSFC Young Student Basic Research Program <span class="note">PI</span></td><td class="amt">RMB 300,000</td></tr>
 <tr><td class="key">2026</td><td class="name">Polymarket Institute and Carnegie Mellon University, Inaugural Fellow</td><td class="amt">USD 10,000</td></tr>
 <tr><td class="key">2026</td><td class="name">HKUST Global Research Award <span class="note">Wharton visit</span></td><td class="amt"></td></tr>
-<tr><td class="key">2025</td><td class="name">NSFC Young Student Basic Research Program <span class="note">PI</span></td><td class="amt">RMB 300,000</td></tr>
 <tr><td class="key">2025</td><td class="name">HKUST Young Scientist PhD Program Award</td><td class="amt">HKD 30,000</td></tr>
 <tr><td class="key">2024</td><td class="name">Hong Kong PhD Fellowship</td><td class="amt"></td></tr>
 <tr><td class="key">2022</td><td class="name">HKUST Postgraduate Studentship</td><td class="amt"></td></tr>
